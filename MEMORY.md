@@ -39,9 +39,8 @@ Preferências, opiniões e decisões do usuário que os agentes devem lembrar se
 
 - 2026-12-06 · Projeto versionado no GitHub, repositório **público** `cienciabot-linkedin-agent` (vitrine de portfólio de agentes de IA). Imagens de referência de terceiros ficam em `referencias/`, fora do Git.
 - 2026-12-06 · Commits **em partes** (um assunto por commit), nunca tudo de uma vez. **Sem coautor do Claude Code** (sem linha `Co-Authored-By`).
-- 2026-12-06 · Próximo passo planejado: automatizar o fluxo e colocá-lo na nuvem.
+- 2026-12-06 · Quer **pedir posts pelo celular**: escolheu o Claude Code na nuvem (claude.ai/code) em vez de Remote Control. Próximo passo possível: geração agendada de rascunhos.
 
 ## Pendências
 
 - Suporte da API do LinkedIn (perfil pessoal) a PDF, vídeo e GIF ainda não verificado. Na interface web, confirmado em 2026-12-06: um post aceita "imagens ou um único vídeo".
-- Fontes (Google Fonts) e KaTeX (CDN) ainda são carregados pela rede no render; não há versão offline.
