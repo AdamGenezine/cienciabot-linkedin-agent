@@ -1,0 +1,18 @@
+titulo: "Correlação não é causalidade, mas então o que é?"
+slug: correlacao-causalidade
+status: approved
+aprovado_em: 2026-12-06  # aprovado pelo usuário no chat
+midia_publicacao: animacao-completa.gif  # escolha do usuário: GIF (loop natural) em vez de MP4; infográfico 5 s → zoom no card 01 → animação; aprovado pelo usuário 2026-12-06
+pilar: estatistica
+cor_destaque: "#0E7A55"
+criado_em: 2026-12-06
+data_agendada: null
+angulo: "Três perguntas antes de concluir 'X causa Y': confundidor, seta ao contrário e coincidência; fecha com experimento randomizado e experimentos naturais"
+entregaveis:
+  post: post.md
+  fontes: fontes.md
+  roteiro_visual: roteiro.md
+  dados_animacao: dados_animacao.py  # gera confundidor.csv (seed 42, dados sintéticos)
+  infografico: infografico.png
+  carrossel: carrossel.pdf
+  animacao: [animacao.mp4, animacao.gif]

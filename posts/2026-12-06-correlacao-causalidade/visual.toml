@@ -1,0 +1,235 @@
+# Conteúdo dos visuais deste post (lido por src/cienciabot/render.py).
+# Texto e números copiados de roteiro.md. Cores e fontes vêm só de templates/tema.css.
+# Diagramas: JSON lido por templates/_diagramas.js (X, Y, Z em círculos; seta contínua =
+# efeito causal; tracejado sem ponta = só correlação).
+
+pilar = "estatistica"
+
+# ------------------------------------------------------------------ infográfico
+[infografico]
+template = "infografico-perguntas.html.j2"
+saida = "infografico.png"
+tag = "Estatística"
+titulo = "Correlação não é <em>causalidade</em>"
+titulo_texto = "Correlação não é causalidade"
+titulo_longo = true
+subtitulo = "3 perguntas antes de concluir “X causa Y”"
+
+[[infografico.cards]]
+num = "01"
+rotulo = "Confundidor"
+pergunta = "Tem uma terceira variável puxando as duas?"
+texto = "Dia quente → mais sorvete e mais afogamentos. Compare só dias de temperatura parecida e a ligação quase some."
+nota = "(exemplo ilustrativo)"
+viewbox = "0 0 400 160"
+diagrama = '''{"r": 26,
+ "nos": {"Z": {"x": 200, "y": 30, "rotulo": "calor", "lado": "dir", "destaque": true},
+         "X": {"x": 62, "y": 100, "rotulo": "sorvete"},
+         "Y": {"x": 330, "y": 100, "rotulo": "afogamentos"}},
+ "lig": [{"de": "Z", "para": "X", "tipo": "destaque"},
+         {"de": "Z", "para": "Y", "tipo": "destaque"},
+         {"de": "X", "para": "Y", "tipo": "correlacao", "rotulo": "correlação", "lado_rotulo": "baixo"}]}'''
+
+[[infografico.cards]]
+num = "02"
+rotulo = "Causalidade reversa"
+pergunta = "A seta pode estar ao contrário?"
+texto = "Pouco exercício e morte precoce andam juntos? Uma doença ainda sem diagnóstico pode fazer a pessoa se mexer menos."
+viewbox = "0 0 400 160"
+diagrama = '''{"r": 26,
+ "nos": {"X": {"x": 62, "y": 80, "rotulo": "exercício"},
+         "Y": {"x": 330, "y": 80, "rotulo": "saúde"}},
+ "lig": [{"de": "X", "para": "Y", "tipo": "apagada", "curva": -70, "corte": "risco", "rotulo": "parece", "lado_rotulo": "cima", "dx_rotulo": -95, "dy_rotulo": 6},
+         {"de": "Y", "para": "X", "tipo": "destaque", "curva": -70, "rotulo": "pode ser", "lado_rotulo": "baixo"}]}'''
+
+[[infografico.cards]]
+num = "03"
+rotulo = "Coincidência"
+pergunta = "Pode ser só acaso?"
+texto = "Margarina (EUA) × divórcio no Maine, 2000–2009: r = 0,99. Achado depois de cruzar 25.237 séries. 20 testes independentes com 5% de alarme falso → 64% de chance de ao menos um."
+viewbox = "0 0 400 160"
+diagrama = '''{"r": 26,
+ "nos": {"X": {"x": 58, "y": 70, "rotulo": "margarina"},
+         "Y": {"x": 218, "y": 70, "rotulo": "divórcio"}},
+ "lig": [{"de": "X", "para": "Y", "tipo": "correlacao", "rotulo": "r = 0,99", "lado_rotulo": "cima"}],
+ "quadrados": {"x": 280, "y": 14, "n": 20, "cols": 5, "tam": 20, "gap": 5, "aceso": [12]},
+ "textos": [{"x": 340, "y": 140, "t": "20 testes", "classe": "s-texto-suave"}]}'''
+
+[[infografico.cards]]
+num = "04"
+rotulo = "O que sustenta"
+pergunta = "Sorteie"
+resposta = true
+texto = "Experimento randomizado (A/B test): o sorteio espalha os confundidores por igual entre os grupos. Sem sorteio possível: experimentos naturais (Nobel de Economia 2021)."
+viewbox = "0 0 400 160"
+diagrama = '''{"r": 26,
+ "dado": {"x": 48, "y": 104, "tam": 42, "rotulo": "sorteio"},
+ "nos": {"Z": {"x": 248, "y": 30, "rotulo": "confundidor", "lado": "esq"},
+         "X": {"x": 160, "y": 104},
+         "Y": {"x": 340, "y": 104}},
+ "lig": [{"de": "dado", "para": "X", "tipo": "destaque"},
+         {"de": "X", "para": "Y", "tipo": "destaque"},
+         {"de": "Z", "para": "X", "tipo": "apagada", "corte": "corte"},
+         {"de": "Z", "para": "Y", "tipo": "causal"}]}'''
+
+# ------------------------------------------------------------------ carrossel
+[carrossel]
+template = "carrossel.html.j2"
+saida = "carrossel.pdf"
+tag = "Estatística"
+titulo_texto = "Correlação não é causalidade (carrossel)"
+
+[[carrossel.slides]]   # 1 · capa
+capa = true
+titulo = "Correlação não é <em>causalidade</em>"
+subtitulo = "Então o que é? 3 perguntas antes de dizer que X causa Y"
+viewbox = "0 0 936 420"
+diagrama = '''{"r": 56,
+ "nos": {"X": {"x": 200, "y": 240}, "Y": {"x": 736, "y": 240}},
+ "lig": [{"de": "X", "para": "Y", "tipo": "correlacao"}],
+ "textos": [{"x": 468, "y": 200, "t": "?", "classe": "s-titulo-destaque"}]}'''
+
+[[carrossel.slides]]   # 2 · antes
+titulo = "Correlação é andar junto"
+corpo_antes = true
+corpo = "Duas coisas que sobem e descem juntas. Pode ser real e não dizer nada sobre o porquê. Três caminhos possíveis, mais o acaso:"
+fonte = "Hernán &amp; Robins, <i>Causal Inference: What If</i>, cap. 6"
+viewbox = "0 0 936 560"
+diagrama = '''{"r": 44,
+ "nos": {"X1": {"letra": "X", "x": 104, "y": 110}, "Y1": {"letra": "Y", "x": 364, "y": 110},
+         "X2": {"letra": "X", "x": 572, "y": 110}, "Y2": {"letra": "Y", "x": 832, "y": 110},
+         "Z3": {"letra": "Z", "x": 234, "y": 300, "destaque": true},
+         "X3": {"letra": "X", "x": 104, "y": 430}, "Y3": {"letra": "Y", "x": 364, "y": 430},
+         "X4": {"letra": "X", "x": 572, "y": 430}, "Y4": {"letra": "Y", "x": 832, "y": 430}},
+ "lig": [{"de": "X1", "para": "Y1", "tipo": "destaque"},
+         {"de": "Y2", "para": "X2", "tipo": "destaque"},
+         {"de": "Z3", "para": "X3", "tipo": "destaque"},
+         {"de": "Z3", "para": "Y3", "tipo": "destaque"},
+         {"de": "X4", "para": "Y4", "tipo": "correlacao"}],
+ "textos": [{"x": 234, "y": 200, "t": "X causa Y"},
+            {"x": 702, "y": 200, "t": "Y causa X"},
+            {"x": 234, "y": 520, "t": "Z causa os dois"},
+            {"x": 702, "y": 520, "t": "acaso"}]}'''
+
+[[carrossel.slides]]   # 3 · pergunta 1
+titulo = "Tem uma terceira variável puxando as <em>duas</em>?"
+corpo = "O calor aumenta as vendas de sorvete e também os afogamentos. Compare só dias de temperatura parecida e a ligação quase some. Essa terceira variável é o <em>confundidor</em>."
+fonte = "exemplo ilustrativo · base: Hernán &amp; Robins, <i>What If</i>, cap. 6–7"
+viewbox = "0 0 936 440"
+diagrama = '''{"r": 56,
+ "nos": {"Z": {"x": 468, "y": 80, "rotulo": "calor", "lado": "dir", "destaque": true},
+         "X": {"x": 160, "y": 300, "rotulo": "sorvete"},
+         "Y": {"x": 776, "y": 300, "rotulo": "afogamentos"}},
+ "lig": [{"de": "Z", "para": "X", "tipo": "destaque"},
+         {"de": "Z", "para": "Y", "tipo": "destaque"},
+         {"de": "X", "para": "Y", "tipo": "correlacao", "rotulo": "correlação", "lado_rotulo": "baixo"}]}'''
+
+[[carrossel.slides]]   # 4 · pergunta 2
+titulo = "A seta pode estar ao <em>contrário</em>?"
+corpo = "Quem se exercita pouco morre mais cedo? Uma doença ainda sem diagnóstico pode fazer a pessoa se mexer menos."
+fonte = "Hernán &amp; Robins, <i>What If</i>, cap. 7"
+viewbox = "0 0 936 470"
+diagrama = '''{"r": 56,
+ "nos": {"X1": {"letra": "X", "x": 160, "y": 100, "rotulo": "exercício"},
+         "Y1": {"letra": "Y", "x": 776, "y": 100, "rotulo": "saúde"},
+         "X2": {"letra": "X", "x": 160, "y": 340, "rotulo": "exercício"},
+         "Y2": {"letra": "Y", "x": 776, "y": 340, "rotulo": "saúde", "destaque": true}},
+ "lig": [{"de": "X1", "para": "Y1", "tipo": "apagada", "corte": "risco", "rotulo": "o que parece", "lado_rotulo": "cima", "dy_rotulo": -14},
+         {"de": "Y2", "para": "X2", "tipo": "destaque", "rotulo": "o que pode ser", "lado_rotulo": "cima"}]}'''
+
+[[carrossel.slides]]   # 5 · pergunta 3
+titulo = "Pode ser só <em>coincidência</em>?"
+corpo = "Margarina por pessoa nos EUA × divórcio no Maine, 2000–2009: r = 0,99. Achado depois de cruzar 25.237 séries de dados."
+fonte = "tylervigen.com · <i>Spurious Correlations</i> (par 5920)"
+viewbox = "0 0 936 400"
+diagrama = '''{"r": 56,
+ "nos": {"X": {"x": 160, "y": 220, "rotulo": "margarina (EUA)"},
+         "Y": {"x": 776, "y": 220, "rotulo": "divórcio (Maine)"}},
+ "lig": [{"de": "X", "para": "Y", "tipo": "correlacao"}],
+ "textos": [{"x": 468, "y": 190, "t": "r = 0,99", "classe": "s-titulo-destaque"}]}'''
+
+[[carrossel.slides]]   # 6 · pergunta 3 (cont.)
+titulo = "Quanto mais testes, mais <em>alarmes falsos</em>"
+corpo = "20 testes independentes, cada um com 5% de chance de alarme falso → 64% de chance de ao menos um."
+conta = "1 − 0,95<sup>20</sup> ≈ 0,64"
+fonte = "cálculo · supõe testes independentes e nenhum efeito real"
+viewbox = "0 0 936 300"
+diagrama = '''{"quadrados": {"x": 48, "y": 40, "n": 20, "cols": 10, "tam": 70, "gap": 14, "aceso": [13]},
+ "textos": [{"x": 468, "y": 270, "t": "20 testes · 1 alarme falso", "classe": "s-texto-suave"}]}'''
+
+[[carrossel.slides]]   # 7 · fechamento
+titulo = "O que sustenta <em>causalidade</em>?"
+corpo = "Sorteie quem recebe a mudança (A/B test): os confundidores se espalham por igual entre os grupos. Quando sortear não dá: experimentos naturais (Nobel de Economia 2021)."
+fonte = "Kohavi et al. 2009 · Hernán &amp; Robins, cap. 2 · nobelprize.org (2021)"
+viewbox = "0 0 936 420"
+diagrama = '''{"r": 56,
+ "dado": {"x": 80, "y": 300, "tam": 84, "rotulo": "sorteio"},
+ "nos": {"Z": {"x": 560, "y": 80, "rotulo": "confundidor", "lado": "dir"},
+         "X": {"x": 380, "y": 300, "rotulo": "mudança"},
+         "Y": {"x": 820, "y": 300, "rotulo": "resultado"}},
+ "lig": [{"de": "dado", "para": "X", "tipo": "destaque"},
+         {"de": "X", "para": "Y", "tipo": "destaque"},
+         {"de": "Z", "para": "X", "tipo": "apagada", "corte": "corte"},
+         {"de": "Z", "para": "Y", "tipo": "causal"}]}'''
+
+[[carrossel.slides]]   # 8 · pergunta final
+final = "Qual correlação suspeita você já viu virar <em>manchete</em>?"
+
+# ------------------------------------------------------------------ animação
+# Dados SINTÉTICOS (confundidor.csv, gerado por dados_animacao.py, seed 42).
+# Números das legendas: roteiro.md (r total = 0,75; dentro das faixas "r ≈ 0").
+[animacao]
+template = "animacao-confundidor.html.j2"
+dados = "confundidor.csv"
+saida = "animacao.mp4"
+gif = "animacao.gif"
+duracao = 11.0
+fps = 30
+tag = "Estatística"
+selo = "dados simulados · ilustração"
+titulo = "Sorvete causa <em>afogamento</em>?"
+rotulo_painel = "1.400 dias simulados"
+r_total = "r = 0,75"
+r_faixa = "r ≈ 0"
+eixo_x = "sorvetes vendidos no dia"
+r_faixas_final = "em cada uma das 7 faixas: r ≈ 0"
+eixo_y = "índice de afogamentos"
+frio = "frio"
+quente = "quente"
+faixas = [
+  { id = "14-17", rotulo = "14–17 °C" },
+  { id = "17-20", rotulo = "17–20 °C" },
+  { id = "20-23", rotulo = "20–23 °C" },
+  { id = "23-26", rotulo = "23–26 °C" },
+  { id = "26-29", rotulo = "26–29 °C" },
+  { id = "29-32", rotulo = "29–32 °C" },
+  { id = "32-35", rotulo = "32–35 °C" },
+]
+diagrama = '''{"r": 38,
+ "nos": {"Z": {"x": 468, "y": 44, "rotulo": "temperatura", "lado": "dir", "destaque": true},
+         "X": {"x": 150, "y": 140, "rotulo": "sorvete"},
+         "Y": {"x": 786, "y": 140, "rotulo": "afogamentos"}},
+ "lig": [{"de": "Z", "para": "X", "tipo": "destaque"},
+         {"de": "Z", "para": "Y", "tipo": "destaque"},
+         {"de": "X", "para": "Y", "tipo": "correlacao", "rotulo": "correlação", "lado_rotulo": "baixo"}]}'''
+
+[[animacao.legendas]]
+ini = 0.3
+fim = 2.3
+texto = "Todos os dias juntos: quanto mais sorvete, mais afogamentos."
+
+[[animacao.legendas]]
+ini = 2.4
+fim = 4.1
+texto = "O calor empurra os dois. Os dias quentes (verde escuro) ficam no alto, à direita."
+
+[[animacao.legendas]]
+ini = 4.2
+fim = 7.7
+texto = "Fixando Z: olhamos só dias de temperatura parecida, uma faixa de 3 °C por vez."
+
+[[animacao.legendas]]
+ini = 7.8
+fim = 11.0
+texto = "Dentro de cada faixa de temperatura, a ligação quase some. Quem puxava as duas era o calor."
+nota = "na vida real, pode haver confundidores que você não mediu → por isso o sorteio"
