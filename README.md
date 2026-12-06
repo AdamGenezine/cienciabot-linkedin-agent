@@ -28,20 +28,25 @@ Exemplos prontos em [`posts/`](posts/):
 ## Como funciona
 
 ```
-backlog.md ──► post-writer ──► fontes.md + post.md + roteiro.md + meta.yaml (draft)
-   (pauta)     (pesquisa e texto)              │
-                                               ▼
-                               visual-designer + skill design-cienciabot
-                               (templates Jinja2 → Playwright → PNG / PDF / MP4)
-                                               │
-                                               ▼
-                               revisão humana ──► approved ──► publicação
+pauteiro ──► backlog.md ──► revisão humana (aprova a pauta)
+(tendências)  ([sugestão])                │
+                                          ▼
+                           post-writer (pesquisa e texto)
+                           → fontes.md + post.md + roteiro.md + meta.yaml (draft)
+                                          │
+                                          ▼
+                           visual-designer + skill design-cienciabot
+                           (templates Jinja2 → Playwright → PNG / PDF / MP4)
+                                          │
+                                          ▼
+                           revisão humana ──► approved ──► publicação
 ```
 
 Cada parte tem um papel separado:
 
 - **[`CLAUDE.md`](CLAUDE.md)**: as regras do projeto. Público, tom de voz, frases proibidas ("cara de IA"), pilares de conteúdo, rigor factual, fluxo de status.
 - **[`MEMORY.md`](MEMORY.md)**: memória de longo prazo. Preferências e decisões do autor, registradas pelo agente quando aparecem na conversa (ex.: "não quer fundo escuro", "marcador de lista: 1️⃣ 2️⃣ 3️⃣").
+- **[`.claude/agents/pauteiro.md`](.claude/agents/pauteiro.md)**: subagente de pautas. Pesquisa o que está em alta em estatística, ML, IA e ferramentas (lançamentos oficiais, papers, comunidade, posts públicos) e sugere 5 pautas por rodada no backlog, com fonte e data do fato, em rodízio entre os pilares. Roda sob demanda ou toda semana na nuvem.
 - **[`.claude/agents/post-writer.md`](.claude/agents/post-writer.md)**: subagente de texto. Propõe ângulos, pesquisa fontes primárias, escreve e roda um checklist (limite de caracteres contado por script, fatos com fonte, nenhuma frase proibida).
 - **[`.claude/agents/visual-designer.md`](.claude/agents/visual-designer.md)**: subagente visual. Gera os visuais a partir do roteiro e confere tamanho, legibilidade e rodapé abrindo as imagens.
 - **[`.claude/skills/design-cienciabot/`](.claude/skills/design-cienciabot/SKILL.md)**: a identidade visual em forma de skill. Estilo editorial, fundo de papel, uma única cor de destaque por pilar.
@@ -78,7 +83,7 @@ PYTHONPATH=src python -m cienciabot.render posts/2026-12-06-correlacao-causalida
 PYTHONPATH=src python -m cienciabot.preview posts/2026-12-06-correlacao-causalidade
 ```
 
-Para produzir um post novo, abra o projeto no Claude Code e peça, por exemplo: *"escreve um post sobre o paradoxo de Simpson"*. O `post-writer` e o `visual-designer` são chamados a partir daí.
+Sem ideia do que postar? Peça *"me dá pautas"* e o `pauteiro` entra. Para produzir um post, peça, por exemplo: *"escreve um post sobre o paradoxo de Simpson"*. O `post-writer` e o `visual-designer` são chamados a partir daí.
 
 ## Rodando na nuvem (e pelo celular)
 
@@ -116,6 +121,7 @@ CienciaBot/
 - [x] Repositório versionado no GitHub
 - [x] Rodando na nuvem: Claude Code na web e pelo app do celular, com o ambiente preparado automaticamente
 - [x] Fontes e KaTeX no próprio repositório, sem depender de CDN
+- [x] Pauteiro: sugestões de pauta sob demanda e semanais na nuvem
 - [ ] Geração de rascunhos agendada na nuvem (2 a 3 por semana, a partir do backlog)
 
 **Publicação:** é feita pelo próprio LinkedIn, no navegador. O agente preenche o post aprovado, a mídia é anexada à mão e o post é publicado ou agendado com o agendador nativo do LinkedIn, sempre com confirmação humana. A integração com a API do LinkedIn ficou fora do escopo.

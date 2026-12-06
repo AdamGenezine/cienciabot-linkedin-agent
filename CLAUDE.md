@@ -122,7 +122,7 @@ CienciaBot/
 
 ## Fluxo de trabalho
 
-1. **Pauta.** Pegue do `backlog.md`. Para sugerir pautas novas (tendências, papers, releases), adicione no backlog com a marcação `[sugestão]` e espere aprovação. Não produza post de uma sugestão não aprovada.
+1. **Pauta.** Pegue do `backlog.md`. Para sugerir pautas novas (tendências, papers, releases), use o agente `pauteiro`: ele pesquisa o momento e acrescenta 5 pautas com `[sugestão]` no backlog. Espere aprovação. Não produza post de uma sugestão não aprovada.
 2. **Pesquisa.** Junte as fontes e preencha o `fontes.md` antes de escrever.
 3. **Roteiro.** Defina gancho, mensagem central (1 frase), estrutura do visual e se cabe animação ou carrossel.
 4. **Produção.** Escreva o `post.md` e gere os visuais pelos templates.
