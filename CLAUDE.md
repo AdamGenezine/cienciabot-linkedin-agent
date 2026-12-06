@@ -87,6 +87,15 @@ Fontes: Fraunces (títulos), Inter (texto), IBM Plex Mono (rótulos e código). 
 - **Publicação:** LinkedIn API (perfil pessoal, escopo `w_member_social`, Posts API). Antes de implementar, confira na documentação oficial o suporte atual a documento (PDF), vídeo e GIF para membros, e registre aqui o que foi confirmado.
 - Credenciais **só** em `.env` (no `.gitignore`). Nunca em código, log ou commit.
 
+## Rodando na nuvem (Claude Code on the web / celular)
+
+O projeto roda em claude.ai/code (inclusive pelo app do celular), a partir do repositório no GitHub.
+
+- **Preparação:** o hook `SessionStart` de `.claude/settings.json` roda `scripts/setup-nuvem.sh`, que instala as dependências só quando `CLAUDE_CODE_REMOTE=true`. O render usa o Chrome que a nuvem já traz (`CHROME_PATH`) e o ffmpeg do pacote `imageio-ffmpeg`.
+- **Fontes e KaTeX** ficam em `templates/vendor/` e o render os serve localmente. Se mudar fontes ou versão do KaTeX, rode `python scripts/baixar_assets.py` no computador e faça commit.
+- **Entrega:** na nuvem não dá para mostrar a prévia como imagem no chat. Faça commit da pasta do post (e do `backlog.md`) numa branch e abra um PR com `status: draft`. Na descrição do PR coloque o texto completo do `post.md` e o caminho de cada visual, para revisão pelo celular.
+- **Publicação** continua manual e só depois de `approved`. Na nuvem, nunca publique nem agende.
+
 ## Estrutura do repositório (alvo)
 
 ```
@@ -97,6 +106,7 @@ CienciaBot/
 ├── backlog.md            # pautas: ideias minhas + sugestões do agente
 ├── templates/            # HTML/CSS/Jinja: infográfico, carrossel, animação
 │   └── tema.css
+├── scripts/              # baixar_assets.py (fontes/KaTeX), setup-nuvem.sh
 ├── src/cienciabot/       # render, animação, publicação, agendamento
 ├── posts/
 │   └── AAAA-MM-DD-slug/

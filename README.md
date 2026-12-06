@@ -65,8 +65,8 @@ Cada parte tem um papel separado:
 
 ```bash
 pip install -r requirements.txt
-playwright install msedge        # ou ajuste CIENCIABOT_BROWSER_CHANNEL
-# ffmpeg precisa estar no PATH (ou na variável FFMPEG)
+# navegador: Edge no Windows; em Linux/macOS, CHROME_PATH ou `playwright install chromium`
+# ffmpeg: PATH, variável FFMPEG ou o pacote imageio-ffmpeg (já no requirements)
 
 # renderizar os visuais de um post a partir do seu visual.toml
 PYTHONPATH=src python -m cienciabot.render posts/2026-12-06-correlacao-causalidade
@@ -80,6 +80,19 @@ PYTHONPATH=src python -m cienciabot.preview posts/2026-12-06-correlacao-causalid
 
 Para produzir um post novo, abra o projeto no Claude Code e peça, por exemplo: *"escreve um post sobre o paradoxo de Simpson"*. O `post-writer` e o `visual-designer` são chamados a partir daí.
 
+## Rodando na nuvem (e pelo celular)
+
+O agente também roda no [Claude Code na web](https://claude.ai/code), o que permite pedir um post pelo app do Claude no celular, com o computador desligado.
+
+1. Em claude.ai/code, conecte a conta do GitHub e escolha este repositório.
+2. Use um ambiente com acesso à rede **Limited** e "Allow package managers" (o padrão). Só o PyPI é necessário.
+3. Peça o post. Ao abrir a sessão, o hook `SessionStart` roda [`scripts/setup-nuvem.sh`](scripts/setup-nuvem.sh) e instala as dependências.
+4. O agente entrega o rascunho numa branch com PR. O texto completo vai na descrição e os visuais ficam nos arquivos do PR, para revisar pelo celular.
+
+O que torna isso possível:
+- o render usa o Chrome que já vem na máquina da nuvem (`CHROME_PATH`) e o ffmpeg do pacote `imageio-ffmpeg`;
+- as fontes e o KaTeX ficam no repositório ([`templates/vendor/`](templates/vendor/)) e são servidos localmente durante o render, sem depender de CDN. Para atualizar: `python scripts/baixar_assets.py`.
+
 ## Estrutura
 
 ```
@@ -92,6 +105,7 @@ CienciaBot/
 │   ├── agents/            # subagentes: post-writer, visual-designer
 │   └── skills/            # skill de identidade visual
 ├── templates/             # tema.css + templates Jinja2 (infográfico, carrossel, animações)
+├── scripts/               # baixar_assets.py (fontes e KaTeX), setup-nuvem.sh
 ├── src/cienciabot/        # render.py (PNG/PDF/MP4/GIF), preview.py
 └── posts/AAAA-MM-DD-slug/ # um post por pasta: texto, fontes, roteiro, visuais, meta.yaml
 ```
@@ -99,8 +113,9 @@ CienciaBot/
 ## Próximos passos
 
 - [ ] Publicação e agendamento pela LinkedIn API (hoje a publicação é feita no navegador, com confirmação manual)
-- [ ] Rodar o fluxo na nuvem, com geração de rascunhos agendada
-- [ ] Fontes e KaTeX offline no render
+- [x] Rodar na nuvem (Claude Code na web e pelo celular)
+- [x] Fontes e KaTeX offline no render
+- [ ] Geração de rascunhos agendada na nuvem (2 a 3 por semana, a partir do backlog)
 
 ## Autor
 
