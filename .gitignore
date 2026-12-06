@@ -1,0 +1,25 @@
+# Credenciais (nunca versionar)
+.env
+.env.*
+
+# Imagens de referência: posts de terceiros, só para uso local
+referencias/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Prévias geradas (podem ser recriadas com python -m cienciabot.preview)
+posts/*/previa-linkedin.html
+
+# Claude Code: configurações locais da máquina
+.claude/settings.local.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
