@@ -84,7 +84,7 @@ Fontes: Fraunces (títulos), Inter (texto), IBM Plex Mono (rótulos e código). 
 - **Python** para tudo.
 - **Visuais:** templates HTML/CSS com Jinja2, renderizados por **Playwright** para PNG/PDF. Fórmulas com **KaTeX**. Gráficos embutidos com matplotlib/plotly (exportados em SVG).
 - **Animação:** quadros HTML/CSS ou matplotlib.animation, exportados para MP4 (ffmpeg). Gere GIF só se ficar com menos de ~8 MB.
-- **Publicação:** LinkedIn API (perfil pessoal, escopo `w_member_social`, Posts API). Antes de implementar, confira na documentação oficial o suporte atual a documento (PDF), vídeo e GIF para membros, e registre aqui o que foi confirmado.
+- **Publicação:** pelo LinkedIn no navegador, sem API. O agente preenche o texto do post `approved`; o usuário anexa a mídia (um post aceita "imagens ou um único vídeo"); publicar ou agendar (agendador nativo do LinkedIn) só com confirmação do usuário. A integração com a LinkedIn API está fora do escopo.
 - Credenciais **só** em `.env` (no `.gitignore`). Nunca em código, log ou commit.
 
 ## Rodando na nuvem (Claude Code on the web / celular)

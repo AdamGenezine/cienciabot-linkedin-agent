@@ -2,7 +2,7 @@
 
 Agente de IA que produz posts de LinkedIn sobre estatística, machine learning e IA, do tema ao visual pronto para publicar. Feito com [Claude Code](https://claude.com/claude-code), usando subagentes, skills e memória em arquivo.
 
-Ele pesquisa o tema, registra as fontes, escreve o texto em português, gera infográfico, carrossel e animação com identidade visual própria e deixa tudo em rascunho. **Nada é publicado sem aprovação humana.**
+Ele pesquisa o tema, registra as fontes, escreve o texto em português, gera infográfico, carrossel e animação com identidade visual própria e deixa tudo em rascunho. Roda no computador ou na nuvem, inclusive com pedidos feitos pelo celular. **Nada é publicado sem aprovação humana.**
 
 <p align="center">
   <img src="posts/2026-12-06-correlacao-causalidade/infografico.png" width="420" alt="Infográfico do post 'Correlação não é causalidade'">
@@ -110,12 +110,15 @@ CienciaBot/
 └── posts/AAAA-MM-DD-slug/ # um post por pasta: texto, fontes, roteiro, visuais, meta.yaml
 ```
 
-## Próximos passos
+## Status
 
-- [ ] Publicação e agendamento pela LinkedIn API (hoje a publicação é feita no navegador, com confirmação manual)
-- [x] Rodar na nuvem (Claude Code na web e pelo celular)
-- [x] Fontes e KaTeX offline no render
+- [x] Pesquisa, texto e visuais gerados pelos subagentes, com checklist de rigor
+- [x] Repositório versionado no GitHub
+- [x] Rodando na nuvem: Claude Code na web e pelo app do celular, com o ambiente preparado automaticamente
+- [x] Fontes e KaTeX no próprio repositório, sem depender de CDN
 - [ ] Geração de rascunhos agendada na nuvem (2 a 3 por semana, a partir do backlog)
+
+**Publicação:** é feita pelo próprio LinkedIn, no navegador. O agente preenche o post aprovado, a mídia é anexada à mão e o post é publicado ou agendado com o agendador nativo do LinkedIn, sempre com confirmação humana. A integração com a API do LinkedIn ficou fora do escopo.
 
 ## Autor
 
