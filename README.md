@@ -1,0 +1,107 @@
+# CienciaBot
+
+Agente de IA que produz posts de LinkedIn sobre estatística, machine learning e IA, do tema ao visual pronto para publicar. Feito com [Claude Code](https://claude.com/claude-code), usando subagentes, skills e memória em arquivo.
+
+Ele pesquisa o tema, registra as fontes, escreve o texto em português, gera infográfico, carrossel e animação com identidade visual própria e deixa tudo em rascunho. **Nada é publicado sem aprovação humana.**
+
+<p align="center">
+  <img src="posts/2026-12-06-correlacao-causalidade/infografico.png" width="420" alt="Infográfico do post 'Correlação não é causalidade'">
+</p>
+
+## O que ele entrega por post
+
+| Item | Arquivo | Quando |
+|------|---------|--------|
+| Texto do post (PT-BR) | `post.md` | sempre |
+| Fontes com URL e data de acesso | `fontes.md` | sempre |
+| Roteiro do visual | `roteiro.md` | sempre |
+| Infográfico 1080×1350 | `infografico.png` | sempre |
+| Animação que explica o mecanismo | `animacao.mp4` / `.gif` | quando o movimento ajuda a entender |
+| Carrossel 1080×1350 por página | `carrossel.pdf` | quando o tema pede passo a passo |
+| Metadados e status | `meta.yaml` | sempre (`draft` → `approved` → `published`) |
+
+Exemplos prontos em [`posts/`](posts/):
+
+- [Correlação não é causalidade](posts/2026-12-06-correlacao-causalidade/): três perguntas antes de concluir "X causa Y", com animação de um confundidor em dados simulados.
+- [Ridge, Lasso e Elastic Net](posts/2026-12-06-ridge-lasso-elastic-net/): regularização como "imposto" sobre os pesos, com a animação dos coeficientes encolhendo.
+
+## Como funciona
+
+```
+backlog.md ──► post-writer ──► fontes.md + post.md + roteiro.md + meta.yaml (draft)
+   (pauta)     (pesquisa e texto)              │
+                                               ▼
+                               visual-designer + skill design-cienciabot
+                               (templates Jinja2 → Playwright → PNG / PDF / MP4)
+                                               │
+                                               ▼
+                               revisão humana ──► approved ──► publicação
+```
+
+Cada parte tem um papel separado:
+
+- **[`CLAUDE.md`](CLAUDE.md)**: as regras do projeto. Público, tom de voz, frases proibidas ("cara de IA"), pilares de conteúdo, rigor factual, fluxo de status.
+- **[`MEMORY.md`](MEMORY.md)**: memória de longo prazo. Preferências e decisões do autor, registradas pelo agente quando aparecem na conversa (ex.: "não quer fundo escuro", "marcador de lista: 1️⃣ 2️⃣ 3️⃣").
+- **[`.claude/agents/post-writer.md`](.claude/agents/post-writer.md)**: subagente de texto. Propõe ângulos, pesquisa fontes primárias, escreve e roda um checklist (limite de caracteres contado por script, fatos com fonte, nenhuma frase proibida).
+- **[`.claude/agents/visual-designer.md`](.claude/agents/visual-designer.md)**: subagente visual. Gera os visuais a partir do roteiro e confere tamanho, legibilidade e rodapé abrindo as imagens.
+- **[`.claude/skills/design-cienciabot/`](.claude/skills/design-cienciabot/SKILL.md)**: a identidade visual em forma de skill. Estilo editorial, fundo de papel, uma única cor de destaque por pilar.
+- **[`backlog.md`](backlog.md)**: pautas. Sugestões do agente entram marcadas como `[sugestão]` e só viram post depois de aprovadas.
+
+### Regras que o agente segue
+
+- **Rigor factual:** todo número ou afirmação tem fonte verificável em `fontes.md`. Sem fonte, a frase sai do post. Contas e dados de animação são conferidos com script (ex.: a correlação de 0,99 do exemplo de coincidência foi recalculada a partir dos dados publicados).
+- **Dados simulados são avisados:** a animação do confundidor usa dados sintéticos com seed fixa e mostra o selo "dados simulados · ilustração" o tempo todo.
+- **Aprovação humana:** só posts com `status: approved` podem ser agendados ou publicados.
+
+## Stack
+
+- **Python 3.12**
+- **Jinja2 + HTML/CSS** para os templates, com cores, fontes e medidas só em [`templates/tema.css`](templates/tema.css)
+- **Playwright** (Microsoft Edge) para renderizar PNG, PDF e os quadros da animação
+- **ffmpeg** para montar MP4 e GIF
+- **numpy** para os dados das animações
+
+## Como rodar
+
+```bash
+pip install -r requirements.txt
+playwright install msedge        # ou ajuste CIENCIABOT_BROWSER_CHANNEL
+# ffmpeg precisa estar no PATH (ou na variável FFMPEG)
+
+# renderizar os visuais de um post a partir do seu visual.toml
+PYTHONPATH=src python -m cienciabot.render posts/2026-12-06-correlacao-causalidade
+
+# só uma parte
+PYTHONPATH=src python -m cienciabot.render posts/2026-12-06-correlacao-causalidade --so infografico
+
+# prévia simulando o feed do LinkedIn
+PYTHONPATH=src python -m cienciabot.preview posts/2026-12-06-correlacao-causalidade
+```
+
+Para produzir um post novo, abra o projeto no Claude Code e peça, por exemplo: *"escreve um post sobre o paradoxo de Simpson"*. O `post-writer` e o `visual-designer` são chamados a partir daí.
+
+## Estrutura
+
+```
+CienciaBot/
+├── CLAUDE.md              # regras do projeto
+├── MEMORY.md              # preferências e decisões do autor
+├── backlog.md             # pautas
+├── cienciabot.toml        # assinatura do rodapé
+├── .claude/
+│   ├── agents/            # subagentes: post-writer, visual-designer
+│   └── skills/            # skill de identidade visual
+├── templates/             # tema.css + templates Jinja2 (infográfico, carrossel, animações)
+├── src/cienciabot/        # render.py (PNG/PDF/MP4/GIF), preview.py
+└── posts/AAAA-MM-DD-slug/ # um post por pasta: texto, fontes, roteiro, visuais, meta.yaml
+```
+
+## Próximos passos
+
+- [ ] Publicação e agendamento pela LinkedIn API (hoje a publicação é feita no navegador, com confirmação manual)
+- [ ] Rodar o fluxo na nuvem, com geração de rascunhos agendada
+- [ ] Fontes e KaTeX offline no render
+
+## Autor
+
+**Adam Genezine**, cientista de dados · [linkedin.com/in/adam-genezine](https://www.linkedin.com/in/adam-genezine)
