@@ -1,0 +1,6 @@
+# Configuração geral do CienciaBot (sem credenciais: essas ficam no .env).
+# Assinatura do rodapé de todo visual. Troque quando nome e handle forem definidos
+# e rode de novo: python -m cienciabot.render <pasta-do-post>
+[assinatura]
+nome = "Adam Genezine"
+handle = "linkedin.com/in/adam-genezine"
