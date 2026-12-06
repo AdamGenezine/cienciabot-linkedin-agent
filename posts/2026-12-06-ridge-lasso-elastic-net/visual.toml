@@ -1,0 +1,85 @@
+# Conteúdo dos visuais deste post (lido por src/cienciabot/render.py).
+# Texto e fórmulas copiados de roteiro.md. Cores e fontes vêm só de templates/tema.css.
+
+pilar = "ml"
+
+[infografico]
+template = "infografico-grid.html.j2"
+saida = "infografico.png"
+tag = "Machine Learning"
+titulo = "Quando a reta <em>exagera</em>"
+titulo_texto = "Quando a reta exagera"
+subtitulo = "Ridge, Lasso e Elastic Net: a mesma regressão linear com um “imposto” sobre os pesos"
+
+[[infografico.cards]]
+num = "01"
+rotulo = "Linear nos pesos"
+texto = "“Linear” fala dos pesos w, não do formato da curva."
+formula = '''\hat y = \htmlClass{destaque}{w_1}x_1 + \htmlClass{destaque}{w_2}x_2 + \dots + \htmlClass{destaque}{w_p}x_p'''
+svg = '''<svg viewBox="0 0 150 64"><path class="s-tinta" d="M4,58 L40,8"/><path class="s-tinta" d="M52,50 L80,60 L98,22 L70,12 Z"/><path class="s-destaque-linha" d="M110,8 Q128,100 146,8"/></svg>'''
+
+[[infografico.cards]]
+num = "02"
+rotulo = "Mínimos quadrados"
+texto = "Escolhe os pesos com o menor erro ao quadrado. Com muitas variáveis para poucos dados, decora o acaso do treino (overfitting)."
+formula = '''\min_w \lVert y - Xw \rVert^2'''
+svg = '''<svg viewBox="0 0 150 64"><path class="s-linha-fina" d="M10,48 C18,30 24,18 30,22 S44,48 50,40 S64,10 70,16 S86,50 92,44 S106,14 112,20 S128,40 134,36"/><g class="s-ponto"><circle cx="10" cy="48" r="5"/><circle cx="30" cy="22" r="5"/><circle cx="50" cy="40" r="5"/><circle cx="70" cy="16" r="5"/><circle cx="92" cy="44" r="5"/><circle cx="112" cy="20" r="5"/><circle cx="134" cy="36" r="5"/></g></svg>'''
+
+[[infografico.cards]]
+num = "03"
+rotulo = "Ridge · L2"
+texto = "Penaliza o quadrado dos pesos. Puxa o conjunto para perto de zero, sem zerar nenhum. Bom com variáveis correlacionadas."
+formula = '''\min_w \lVert y - Xw \rVert^2 + \htmlClass{destaque}{\lambda \sum_j w_j^2}'''
+svg = '''<svg viewBox="0 0 150 64"><g class="s-contorno"><rect x="6" y="8" width="14" height="52"/><rect x="30" y="22" width="14" height="38"/><rect x="54" y="30" width="14" height="30"/><rect x="78" y="44" width="14" height="16"/><rect x="102" y="36" width="14" height="24"/><rect x="126" y="48" width="14" height="12"/></g><g class="s-destaque"><rect x="6" y="34" width="14" height="26"/><rect x="30" y="41" width="14" height="19"/><rect x="54" y="45" width="14" height="15"/><rect x="78" y="52" width="14" height="8"/><rect x="102" y="48" width="14" height="12"/><rect x="126" y="54" width="14" height="6"/></g><path class="s-linha-fina" d="M0,61 L150,61"/></svg>'''
+
+[[infografico.cards]]
+num = "04"
+rotulo = "Lasso · L1"
+texto = "Penaliza o valor absoluto. Com λ grande o bastante, zera pesos e escolhe variáveis."
+formula = '''\min_w \lVert y - Xw \rVert^2 + \htmlClass{destaque}{\lambda \sum_j \lvert w_j \rvert}'''
+svg = '''<svg viewBox="0 0 150 64"><g class="s-contorno"><rect x="6" y="8" width="14" height="52"/><rect x="30" y="22" width="14" height="38"/><rect x="54" y="30" width="14" height="30"/><rect x="78" y="44" width="14" height="16"/><rect x="102" y="36" width="14" height="24"/><rect x="126" y="48" width="14" height="12"/></g><g class="s-destaque"><rect x="6" y="30" width="14" height="30"/><rect x="30" y="42" width="14" height="18"/><rect x="54" y="50" width="14" height="10"/></g><path class="s-linha-fina" d="M0,61 L150,61"/><path class="s-destaque-linha" d="M80,60 L90,60 M104,60 L114,60 M128,60 L138,60"/></svg>'''
+
+[[infografico.cards]]
+num = "05"
+rotulo = "Elastic Net"
+texto = "Mistura L1 e L2. Com variáveis parecidas, tende a manter o grupo junto em vez de escolher uma ao acaso."
+formula = '''\lambda\,[\,\rho \sum \lvert w_j\rvert + \tfrac{1-\rho}{2} \sum w_j^2\,]'''
+nota = "ρ = l1_ratio"
+svg = '''<svg viewBox="0 0 150 64"><path class="s-linha-fina" d="M6,16 L6,10 L44,10 L44,16"/><g class="s-destaque"><rect x="6" y="22" width="14" height="38"/><rect x="30" y="22" width="14" height="38"/></g><g class="s-contorno"><rect x="78" y="40" width="14" height="20"/><rect x="102" y="46" width="14" height="14"/><rect x="126" y="50" width="14" height="10"/></g><path class="s-linha-fina" d="M0,61 L150,61"/></svg>'''
+
+[[infografico.cards]]
+num = "06"
+rotulo = "Dois cuidados"
+texto = "<b>(a)</b> Padronize as variáveis: a penalidade depende da escala.<br><b>(b)</b> Escolha λ por validação cruzada. No sklearn, λ = <code>alpha</code>."
+svg_base = '''<svg viewBox="0 0 410 56" style="width:410px;height:56px"><text class="s-texto" x="0" y="20">R$</text><path class="s-linha-fina" d="M36,13 L84,13 M42,7 L36,13 L42,19 M78,7 L84,13 L78,19"/><text class="s-texto" x="94" y="20">mil R$</text><path class="s-tinta" d="M0,46 L170,46"/><path class="s-linha-fina" d="M0,36 L0,46 M17,40 L17,46 M34,40 L34,46 M51,40 L51,46 M68,40 L68,46 M85,36 L85,46 M102,40 L102,46 M119,40 L119,46 M136,40 L136,46 M153,40 L153,46 M170,36 L170,46"/><g class="s-contorno"><rect x="220" y="10" width="30" height="40"/><rect x="256" y="10" width="30" height="40"/><rect x="328" y="10" width="30" height="40"/><rect x="364" y="10" width="30" height="40"/></g><rect class="s-destaque" x="292" y="10" width="30" height="40"/></svg>'''
+
+[animacao]
+template = "animacao-caminhos.html.j2"
+dados = "coef_paths.csv"
+saida = "animacao.mp4"
+gif = "animacao.gif"
+duracao = 10.0
+fps = 30
+tag = "Machine Learning"
+titulo = "O que acontece com os pesos quando o <em>imposto</em> sobe?"
+legenda_real = "efeito real (x1, x2, x3)"
+legenda_ruido = "só ruído (x4, x5, x6)"
+vars_reais = ["x1", "x2", "x3"]
+vars_ruido = ["x4", "x5", "x6"]
+nota_eixo = "λ em escala log; cada painel tem a sua. No scikit-learn: alpha."
+
+[[animacao.paineis]]
+modelo = "ridge"
+num = "01"
+rotulo = "Ridge · L2"
+legenda = "O conjunto encolhe. Nenhum peso chega a zero."
+nota = ""
+marcar_zeros = false
+
+[[animacao.paineis]]
+modelo = "lasso"
+num = "02"
+rotulo = "Lasso · L1"
+legenda = "Um a um, os pesos chegam a zero. O ruído sai primeiro."
+nota = "neste exemplo simulado"
+marcar_zeros = true

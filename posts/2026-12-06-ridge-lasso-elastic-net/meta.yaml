@@ -1,0 +1,16 @@
+titulo: "Quando a reta exagera: Ridge, Lasso e Elastic Net"
+slug: ridge-lasso-elastic-net
+status: draft
+pilar: machine-learning
+cor_destaque: "#0E7A55"
+criado_em: 2026-12-06
+data_agendada: null
+angulo: "Regularização como 'imposto' sobre os pesos: Ridge encolhe, Lasso zera, Elastic Net mistura"
+entregaveis:
+  post: post.md
+  fontes: fontes.md
+  roteiro_visual: roteiro.md
+  dados_animacao: dados_animacao.py  # gera coef_paths.csv (seed 42)
+  infografico: pendente   # visual-designer
+  animacao: pendente      # visual-designer
+  carrossel: nao_recomendado
