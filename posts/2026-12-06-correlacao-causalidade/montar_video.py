@@ -54,7 +54,7 @@ def render_infografico_hi(destino: Path) -> Path:
     html = R.montar_html(cfg["template"], {**ctx, "pilar": visual["pilar"], **R.ler_assinatura(None, None)})
     with sync_playwright() as pw:
         import os
-        browser = pw.chromium.launch(channel=os.environ.get("CIENCIABOT_BROWSER_CHANNEL", "msedge"))
+        browser = R.abrir_navegador(pw)
         page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=ESCALA_HI)
         page.set_content(html, wait_until="networkidle")
         page.wait_for_function("window.__pronto === true", timeout=30000)

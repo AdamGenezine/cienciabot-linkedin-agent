@@ -11,8 +11,9 @@ O conteúdo vem de <post>/visual.toml; o layout, de templates/*.html.j2; cores,
 fontes e medidas, só de templates/tema.css (embutido no HTML na hora do render).
 A assinatura do rodapé vem de cienciabot.toml [assinatura] (ou --nome/--handle).
 
-Navegador: Microsoft Edge via Playwright (channel="msedge"); troque com a
-variável CIENCIABOT_BROWSER_CHANNEL. ffmpeg: variável FFMPEG, depois PATH,
+Navegador: Microsoft Edge no Windows e Chromium do Playwright nos demais
+sistemas; troque com a variável CIENCIABOT_BROWSER_CHANNEL. Fontes e KaTeX vêm
+de templates/vendor/ (python scripts/baixar_assets.py), sem depender da rede. ffmpeg: variável FFMPEG, depois PATH,
 depois a instalação do winget.
 """
 
@@ -21,12 +22,14 @@ from __future__ import annotations
 import argparse
 import csv
 import glob
+import json
 import os
 import shutil
 import subprocess
 import sys
 import tomllib
 from pathlib import Path
+from urllib.parse import unquote
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from playwright.sync_api import sync_playwright
@@ -48,6 +51,11 @@ def achar_ffmpeg() -> str:
     for c in candidatos:
         if c and Path(c).exists():
             return c
+    try:  # binário estático do pacote imageio-ffmpeg (requirements.txt), útil na nuvem
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        pass
     raise SystemExit("ffmpeg não encontrado. Defina a variável FFMPEG com o caminho do executável.")
 
 
@@ -69,10 +77,46 @@ def montar_html(template: str, contexto: dict) -> str:
     return env.get_template(template).render(tema_css=tema, **contexto)
 
 
+def abrir_navegador(pw):
+    """Navegador do render.
+    - CIENCIABOT_BROWSER_CHANNEL definido: usa esse canal ("msedge", "chrome").
+    - Windows: Microsoft Edge (padrão do projeto).
+    - CHROME_PATH definido (ex.: Claude Code na nuvem, que já traz o Chrome): usa esse executável.
+    - Senão: Chromium baixado pelo Playwright (playwright install chromium)."""
+    canal = os.environ.get("CIENCIABOT_BROWSER_CHANNEL", "msedge" if os.name == "nt" else "")
+    if canal:
+        return pw.chromium.launch(channel=canal)
+    chrome = os.environ.get("CHROME_PATH")
+    if chrome and Path(chrome).exists():
+        return pw.chromium.launch(executable_path=chrome)
+    return pw.chromium.launch()
+
+
+def usar_assets_locais(page) -> None:
+    """Responde aos pedidos de fontes (Google Fonts) e KaTeX com as cópias de templates/vendor/,
+    para o render não depender desses servidores. Pedidos fora do manifesto seguem para a rede.
+    Para atualizar as cópias: python scripts/baixar_assets.py"""
+    manifesto_arq = TEMPLATES / "vendor" / "manifest.json"
+    if not manifesto_arq.exists():
+        return
+    manifesto = {unquote(url): item
+                 for url, item in json.loads(manifesto_arq.read_text(encoding="utf-8")).items()}
+
+    def responder(route):
+        item = manifesto.get(unquote(route.request.url))
+        if item is None:
+            route.continue_()
+            return
+        route.fulfill(status=200, body=(TEMPLATES / "vendor" / item["arquivo"]).read_bytes(),
+                      headers={"Content-Type": item["tipo"], "Access-Control-Allow-Origin": "*"})
+
+    page.route("**/*", responder)
+
+
 def abrir_pagina(pw, html: str, debug_html: Path | None = None):
-    canal = os.environ.get("CIENCIABOT_BROWSER_CHANNEL", "msedge")
-    browser = pw.chromium.launch(channel=canal)
+    browser = abrir_navegador(pw)
     page = browser.new_page(viewport={"width": LARGURA, "height": ALTURA}, device_scale_factor=1)
+    usar_assets_locais(page)
     if debug_html:
         debug_html.write_text(html, encoding="utf-8")
     page.set_content(html, wait_until="networkidle")
@@ -81,7 +125,7 @@ def abrir_pagina(pw, html: str, debug_html: Path | None = None):
     faltando = page.evaluate("fs => fs.filter(f => !document.fonts.check(f))", FONTES_ESPERADAS)
     if faltando:
         browser.close()
-        raise SystemExit(f"Fontes do tema não carregaram: {faltando}. Verifique a rede (Google Fonts).")
+        raise SystemExit(f"Fontes do tema não carregaram: {faltando}. Rode python scripts/baixar_assets.py ou verifique a rede.")
     return browser, page
 
 
