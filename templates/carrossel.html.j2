@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{ titulo_texto }}</title>
+<style>
+{{ tema_css|safe }}
+</style>
+</head>
+<!-- Carrossel: uma <section class="slide"> de 1080x1350 por página do PDF.
+     Diagramas desenhados por _diagramas.js a partir do JSON de cada slide. -->
+<body data-pilar="{{ pilar }}" class="carrossel">
+{% for s in slides %}
+<section class="slide">
+  <main class="canvas">
+    <div class="topo"><span class="tag">{{ tag }}</span><span class="pagina">{{ "%02d"|format(loop.index) }}/{{ "%02d"|format(slides|length) }}</span></div>
+    {% if s.get('final') %}
+    <div class="final">
+      <h1 class="titulo capa">{{ s.final|safe }}</h1>
+      {% if s.get('corpo') %}<p class="corpo">{{ s.corpo|safe }}</p>{% endif %}
+    </div>
+    {% else %}
+    {% if s.get('titulo') %}<h1 class="titulo{% if s.get('capa') %} capa{% endif %}">{{ s.titulo|safe }}</h1>{% endif %}
+    {% if s.get('subtitulo') %}<p class="subtitulo">{{ s.subtitulo|safe }}</p>{% endif %}
+    {% if s.get('corpo_antes') %}<p class="corpo">{{ s.corpo|safe }}</p>{% endif %}
+    {% if s.get('diagrama') %}<div class="palco"><svg class="diagrama-grande" viewBox="{{ s.viewbox }}" preserveAspectRatio="xMidYMid meet" data-diag="{{ s.diagrama }}"></svg></div>{% endif %}
+    {% if s.get('corpo') and not s.get('corpo_antes') %}<p class="corpo">{{ s.corpo|safe }}</p>{% endif %}
+    {% if s.get('conta') %}<p class="conta">{{ s.conta|safe }}</p>{% endif %}
+    {% if s.get('fonte') %}<p class="fonte">{{ s.fonte|safe }}</p>{% endif %}
+    {% endif %}
+    <footer class="rodape"><span>{{ nome }}</span><span>{{ handle }}</span></footer>
+  </main>
+</section>
+{% endfor %}
+<script>
+{% include "_diagramas.js" %}
+document.fonts.ready.then(() => { desenharTodos(); window.__pronto = true; });
+</script>
+</body>
+</html>

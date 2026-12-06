@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{ titulo_texto }}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+{{ tema_css|safe }}
+</style>
+</head>
+<body data-pilar="{{ pilar }}">
+<main class="canvas denso">
+  <span class="tag">{{ tag }}</span>
+  <h1 class="titulo">{{ titulo|safe }}</h1>
+  <p class="subtitulo">{{ subtitulo|safe }}</p>
+
+  <section class="grid compacto">
+    {% for c in cards %}
+    <article class="card">
+      <div class="card-cab">
+        <h3 class="rotulo"><span class="num">{{ c.num }}</span>{{ c.rotulo }}</h3>
+        {% if c.svg %}{{ c.svg|safe }}{% endif %}
+      </div>
+      <p class="texto">{{ c.texto|safe }}</p>
+      {% if c.formula or c.svg_base %}<div class="formula-linha">
+        {% if c.formula %}<div class="formula" data-tex="{{ c.formula }}"></div>{% endif %}
+        {% if c.nota %}<p class="nota">{{ c.nota|safe }}</p>{% endif %}
+        {% if c.svg_base %}{{ c.svg_base|safe }}{% endif %}
+      </div>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  {% if insight %}<p class="insight">{{ insight|safe }}</p>{% endif %}
+
+  <footer class="rodape"><span>{{ nome }}</span><span>{{ handle }}</span></footer>
+</main>
+<script>
+  document.querySelectorAll("[data-tex]").forEach(el => {
+    katex.render(el.dataset.tex, el, { throwOnError: true, trust: true, strict: "ignore" });
+  });
+  document.fonts.ready.then(() => { window.__pronto = true; });
+</script>
+</body>
+</html>

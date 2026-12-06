@@ -1,0 +1,303 @@
+/* Tema CienciaBot — fonte única de cores, fontes e medidas.
+   Canvas: 1080x1350 (4:5). A cor de destaque vem do pilar do post:
+   <body data-pilar="estatistica|ml"> = verde-esmeralda
+   <body data-pilar="ia|ferramentas">  = azul-petróleo */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap");
+
+:root {
+  /* Base (igual para todos os pilares) */
+  --papel: #F5F4EE;        /* fundo */
+  --card: #FFFEF9;         /* superfície dos cards */
+  --linha: #E1DFD2;        /* bordas e trilhos */
+  --tinta: #172420;        /* texto principal */
+  --tinta-suave: #65716C;  /* texto secundário, pontos neutros */
+
+  /* Destaque padrão = verde (sobrescrito por pilar) */
+  --destaque: #0E7A55;
+  --destaque-suave: #E3F1EA;
+
+  /* Tipografia */
+  --fonte-titulo: "Fraunces", Georgia, serif;
+  --fonte-texto: "Inter", system-ui, sans-serif;
+  --fonte-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Tamanhos para 1080px de largura (legíveis no celular) */
+  --t-titulo: 72px;
+  --t-subtitulo: 28px;
+  --t-card-titulo: 30px;
+  --t-texto: 24px;
+  --t-rotulo: 20px;  /* mínimo absoluto */
+
+  /* Medidas */
+  --margem: 72px;
+  --gap: 20px;
+  --raio: 12px;
+  --borda: 1.5px;
+}
+
+body[data-pilar="estatistica"],
+body[data-pilar="ml"] {
+  --destaque: #0E7A55;       /* verde-esmeralda */
+  --destaque-suave: #E3F1EA;
+}
+
+body[data-pilar="ia"],
+body[data-pilar="ferramentas"] {
+  --destaque: #1F5F74;       /* azul-petróleo */
+  --destaque-suave: #E2EDF1;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  width: 1080px;
+  height: 1350px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: var(--t-texto);
+  line-height: 1.35;
+  overflow: hidden;
+}
+
+.canvas {
+  height: 100%;
+  padding: var(--margem);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cabeçalho */
+.tag {
+  align-self: flex-start;
+  font-family: var(--fonte-mono);
+  font-size: var(--t-rotulo);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--destaque);
+  border-bottom: 2px solid var(--destaque);
+  padding-bottom: 2px;
+}
+.titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: var(--t-titulo);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+.titulo em { font-style: normal; color: var(--destaque); }
+.subtitulo {
+  font-size: var(--t-subtitulo);
+  font-style: italic;
+  color: var(--tinta-suave);
+}
+
+/* Grid de cards */
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+.card {
+  background: var(--card);
+  border: var(--borda) solid var(--linha);
+  border-radius: var(--raio);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card svg { width: 100%; height: 170px; margin-bottom: 8px; }
+.card h3 {
+  font-family: var(--fonte-texto);
+  font-weight: 600;
+  font-size: var(--t-card-titulo);
+}
+.card h3 .num {
+  font-family: var(--fonte-titulo);
+  color: var(--destaque);
+  font-variant-numeric: lining-nums;
+  margin-right: 10px;
+}
+.card p { color: var(--tinta-suave); }
+
+/* Caixa de insight */
+.insight {
+  background: var(--destaque-suave);
+  border-left: 4px solid var(--destaque);
+  border-radius: 0;
+  padding: 16px 20px;
+}
+
+/* Código e fórmulas */
+code, .mono { font-family: var(--fonte-mono); font-size: var(--t-rotulo); }
+.katex { color: var(--tinta); }
+.katex .destaque { color: var(--destaque); }
+
+/* Rodapé */
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1.5px solid var(--tinta);
+  padding-top: 14px;
+  font-family: var(--fonte-mono);
+  font-size: var(--t-rotulo);
+  color: var(--tinta-suave);
+}
+
+/* Classes para SVG (ilustrações e animações) */
+.s-trilho { fill: none; stroke: var(--linha); stroke-width: 4; }
+.s-tinta { fill: none; stroke: var(--tinta); stroke-width: 3; }
+.s-ponto { fill: var(--tinta-suave); opacity: 0.55; }
+.s-destaque { fill: var(--destaque); }
+.s-destaque-linha { fill: none; stroke: var(--destaque); stroke-width: 5; stroke-linecap: round; }
+
+/* ---------------------------------------------------------------
+   Componentes adicionais (2026-12-06): cards com fórmula,
+   painéis de gráfico animado e traço secundário sem segunda cor.
+   --------------------------------------------------------------- */
+:root {
+  --t-titulo-anim: 60px;   /* título longo de animação (2 linhas) */
+  --opac-secundario: 0.55; /* tom mais claro do próprio destaque */
+}
+
+/* Card compacto: número + rótulo mono + mini-ilustração à direita */
+.card-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-cab .rotulo {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--fonte-mono);
+  font-size: var(--t-rotulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+.card-cab .num {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: var(--t-card-titulo);
+  color: var(--destaque);
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0;
+}
+.card-cab svg { width: 150px; height: 56px; flex: none; }
+.card .texto { color: var(--tinta-suave); line-height: 1.28; }
+.card .formula-linha { margin-top: auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 16px; }
+.card .formula { white-space: nowrap; }
+.card .formula { font-size: var(--t-texto); } /* KaTeX 1.21em: subscritos ficam >= --t-rotulo */
+.card .nota { font-family: var(--fonte-mono); font-size: var(--t-rotulo); color: var(--tinta-suave); }
+.grid.compacto { gap: 16px; grid-template-rows: repeat(3, 1fr); }
+.grid.compacto .card { padding: 14px 22px; gap: 6px; }
+.canvas.denso { gap: 16px; }
+
+/* Painéis de animação (gráfico de dados) */
+.painel {
+  flex: 1;
+  background: var(--card);
+  border: var(--borda) solid var(--linha);
+  border-radius: var(--raio);
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.painel svg { width: 100%; flex: 1; }
+.legenda-final { font-size: var(--t-texto); font-weight: 600; color: var(--tinta); }
+.legenda-final small { display: block; font-family: var(--fonte-mono); font-size: var(--t-rotulo); font-weight: 500; color: var(--tinta-suave); }
+.titulo-anim { font-size: var(--t-titulo-anim); }
+
+/* SVG: classes extras */
+.s-eixo { fill: none; stroke: var(--tinta-suave); stroke-width: 2; }
+.s-zero { fill: none; stroke: var(--tinta); stroke-width: 2.5; }
+.s-linha-fina { fill: none; stroke: var(--tinta-suave); stroke-width: 2; }
+.s-destaque-tracejado { fill: none; stroke: var(--destaque); stroke-width: 4; stroke-dasharray: 10 8; stroke-linecap: round; opacity: var(--opac-secundario); }
+.s-destaque-suave { fill: var(--destaque); opacity: var(--opac-secundario); }
+.s-contorno { fill: none; stroke: var(--linha); stroke-width: 2; }
+.s-card { fill: var(--card); }
+.s-texto { fill: var(--tinta); font-family: var(--fonte-mono); font-size: var(--t-rotulo); }
+.s-texto-suave { fill: var(--tinta-suave); font-family: var(--fonte-mono); font-size: var(--t-rotulo); }
+.s-texto-destaque { fill: var(--destaque); font-family: var(--fonte-mono); font-size: var(--t-rotulo); }
+
+/* Halo com a cor do card atrás de rótulos que cruzam linhas */
+.s-halo { paint-order: stroke; stroke: var(--card); stroke-width: 8px; stroke-linejoin: round; }
+
+/* ---------------------------------------------------------------
+   Componentes adicionais (2026-12-06): diagramas causais (X, Y, Z),
+   card de resposta, carrossel e selo. Sem cores novas: tudo deriva
+   de --tinta, --tinta-suave, --destaque e --destaque-suave.
+   --------------------------------------------------------------- */
+:root {
+  --t-titulo-carrossel: 64px;
+  --t-capa: 96px;
+  --t-texto-grande: 30px;
+  --t-letra: 34px;           /* letra dentro do círculo do diagrama */
+  --opac-apagado: 0.18;      /* elementos esmaecidos na animação */
+}
+
+/* Diagramas causais: círculos com letra, setas e ligações */
+.s-no { fill: var(--card); stroke: var(--tinta); stroke-width: 3; }
+.s-no-destaque { fill: var(--destaque-suave); stroke: var(--destaque); stroke-width: 3; }
+.s-letra { fill: var(--tinta); font-family: var(--fonte-titulo); font-weight: 700; font-size: var(--t-letra); text-anchor: middle; dominant-baseline: central; }
+.s-seta { fill: none; stroke: var(--tinta); stroke-width: 3.5; stroke-linecap: round; }
+.s-seta-destaque { fill: none; stroke: var(--destaque); stroke-width: 4.5; stroke-linecap: round; }
+.s-seta-apagada { fill: none; stroke: var(--tinta-suave); stroke-width: 2.5; stroke-linecap: round; opacity: var(--opac-secundario); }
+.s-correlacao { fill: none; stroke: var(--tinta-suave); stroke-width: 3; stroke-dasharray: 9 8; stroke-linecap: round; }
+.s-ponta { fill: var(--tinta); }
+.s-ponta-destaque { fill: var(--destaque); }
+.s-ponta-apagada { fill: var(--tinta-suave); opacity: var(--opac-secundario); }
+.s-corte { fill: none; stroke: var(--destaque); stroke-width: 4.5; stroke-linecap: round; }
+.s-quadrado { fill: var(--card); stroke: var(--tinta-suave); stroke-width: 2; }
+.s-texto-centro { text-anchor: middle; }
+.s-titulo-svg { fill: var(--tinta); font-family: var(--fonte-titulo); font-weight: 700; }
+
+/* Card que traz a resposta: destaque discreto no mesmo verde */
+.card.resposta { background: var(--destaque-suave); border-color: var(--destaque); }
+.card .pergunta { font-family: var(--fonte-texto); font-weight: 600; font-size: var(--t-card-titulo); line-height: 1.15; color: var(--tinta); }
+.card .ilustrativo { font-family: var(--fonte-mono); font-size: var(--t-rotulo); color: var(--tinta-suave); }
+.card svg.diagrama { width: 100%; height: auto; flex: none; margin: 0; }
+
+/* Selo fixo (ex.: dados simulados) */
+.selo {
+  font-family: var(--fonte-mono);
+  font-size: var(--t-rotulo);
+  color: var(--tinta-suave);
+  border: var(--borda) solid var(--tinta-suave);
+  border-radius: 999px;
+  padding: 2px 14px;
+}
+
+/* Carrossel: várias páginas 1080x1350 no mesmo documento */
+body.carrossel { height: auto; overflow: visible; }
+.slide { width: 1080px; height: 1350px; overflow: hidden; break-after: page; }
+.slide:last-child { break-after: auto; }
+.slide .topo { display: flex; justify-content: space-between; align-items: center; }
+.slide .pagina { font-family: var(--fonte-mono); font-size: var(--t-rotulo); color: var(--tinta-suave); letter-spacing: 0.06em; }
+.slide .titulo { font-size: var(--t-titulo-carrossel); }
+.slide .titulo.capa { font-size: var(--t-capa); }
+.slide .corpo { font-size: var(--t-texto-grande); line-height: 1.4; color: var(--tinta); }
+.slide .corpo em { font-style: normal; font-weight: 600; color: var(--destaque); }
+.slide .fonte { font-family: var(--fonte-mono); font-size: var(--t-rotulo); color: var(--tinta-suave); }
+.slide .palco { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.slide .palco svg { width: 100%; height: 100%; }
+.slide .conta { font-family: var(--fonte-mono); font-size: var(--t-texto-grande); color: var(--tinta); }
+.slide .conta sup { font-size: 0.7em; }
+:root { --t-titulo-longo: 66px; } /* título que não cabe em 1 linha a 72px */
+.titulo.longo { font-size: var(--t-titulo-longo); }
+/* Diagrama grande (carrossel): letras e rótulos maiores */
+:root { --t-letra-grande: 52px; }
+svg.diagrama-grande .s-letra { font-size: var(--t-letra-grande); }
+svg.diagrama-grande .s-texto,
+svg.diagrama-grande .s-texto-suave,
+svg.diagrama-grande .s-texto-destaque { font-size: var(--t-texto); }
+.slide .final { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.s-titulo-destaque { fill: var(--destaque); font-family: var(--fonte-titulo); font-weight: 700; font-size: var(--t-capa); }

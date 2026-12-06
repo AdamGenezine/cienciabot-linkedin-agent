@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Animação · caminho dos coeficientes</title>
+<style>
+{{ tema_css|safe }}
+</style>
+</head>
+<!-- Caminho dos coeficientes conforme lambda cresce. Dados vêm do CSV do post.
+     renderFrame(t) desenha o instante t (segundos); o render.py captura quadro a quadro. -->
+<body data-pilar="{{ pilar }}">
+<main class="canvas" id="cena">
+  <span class="tag">{{ tag }}</span>
+  <h1 class="titulo titulo-anim">{{ titulo|safe }}</h1>
+  <svg id="legenda" style="width:100%;height:30px"></svg>
+
+  {% for p in paineis %}
+  <section class="painel" id="painel-{{ p.modelo }}">
+    <div class="card-cab"><h3 class="rotulo"><span class="num">{{ p.num }}</span>{{ p.rotulo }}</h3></div>
+    <svg class="grafico"></svg>
+    <p class="legenda-final">{{ p.legenda }}{% if p.nota %}<small>({{ p.nota }})</small>{% endif %}</p>
+  </section>
+  {% endfor %}
+
+  <p class="mono" style="color:var(--tinta-suave)">{{ nota_eixo }}</p>
+  <footer class="rodape"><span>{{ nome }}</span><span>{{ handle }}</span></footer>
+</main>
+<script>
+const DADOS = {{ dados|tojson }};
+const PAINEIS = {{ paineis|tojson }};
+const REAIS = {{ vars_reais|tojson }};
+const RUIDO = {{ vars_ruido|tojson }};
+const T = { entrada: 1.0, fimVarredura: 7.0, legendas: 7.0, legendasFim: 8.0, dur: {{ duracao }} };
+const NS = "http://www.w3.org/2000/svg";
+
+function el(tag, attrs, pai) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (pai) pai.appendChild(e);
+  return e;
+}
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const suave = u => 0.5 - 0.5 * Math.cos(Math.PI * clamp(u, 0, 1));
+
+// Valores exatamente como no CSV (sem interpolar), em formato brasileiro.
+function fmt(v) {
+  if (Math.abs(v) < 5e-6) return "0";
+  const s = Math.abs(v) >= 0.1 ? Math.abs(v).toFixed(2) : Math.abs(v).toPrecision(2);
+  return (v < 0 ? "−" : "") + s.replace(".", ",");
+}
+
+// Legenda de traço: contínuo = efeito real, tracejado = ruído (mesma cor).
+(function legenda() {
+  const s = document.getElementById("legenda");
+  el("path", { class: "s-destaque-linha", d: "M2,15 L52,15" }, s);
+  el("text", { class: "s-texto", x: 64, y: 22 }, s).textContent = {{ legenda_real|tojson }};
+  el("path", { class: "s-destaque-tracejado", d: "M470,15 L520,15" }, s);
+  el("text", { class: "s-texto", x: 532, y: 22 }, s).textContent = {{ legenda_ruido|tojson }};
+})();
+
+let graficos = [];
+function iniciar() { graficos = PAINEIS.map(p => {
+  const sec = document.getElementById("painel-" + p.modelo);
+  const svg = sec.querySelector("svg.grafico");
+  const r = svg.getBoundingClientRect();
+  const W = r.width, H = r.height;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const d = DADOS[p.modelo];
+  const n = d.alpha.length;
+  const nomes = REAIS.concat(RUIDO);
+  let lo = 0, hi = 0;
+  nomes.forEach(v => d[v].forEach(c => { lo = Math.min(lo, c); hi = Math.max(hi, c); }));
+  const x0 = 34, x1 = W - 200, y0 = 8, y1 = H - 64;
+  const X = i => x0 + (x1 - x0) * i / (n - 1);
+  const Y = c => y0 + (y1 - y0) * (hi - c) / (hi - lo);
+
+  // Cenário parado
+  el("path", { class: "s-eixo", d: `M${x0},${y0} L${x0},${y1}` }, svg);
+  el("path", { class: "s-zero", d: `M${x0},${Y(0)} L${x1},${Y(0)}` }, svg);
+  el("text", { class: "s-texto-suave", x: x0 - 8, y: Y(0) + 7, "text-anchor": "end" }, svg).textContent = "0";
+  const ya = H - 36;
+  el("path", { id: "seta-" + p.modelo, class: "s-trilho", d: `M${x0},${ya} L${x1 - 6},${ya}` }, svg);
+  el("path", { class: "s-linha-fina", d: `M${x1 - 16},${ya - 9} L${x1},${ya} L${x1 - 16},${ya + 9}` }, svg);
+  el("text", { class: "s-texto-suave", x: x0, y: H - 6 }, svg).textContent = "λ pequeno";
+  el("text", { class: "s-texto", x: (x0 + x1) / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = "λ ↑";
+  el("text", { class: "s-texto-suave", x: x1, y: H - 6, "text-anchor": "end" }, svg).textContent = "λ grande";
+
+  // O que se move (só destaque)
+  const cursor = el("path", { class: "s-destaque-linha", style: "stroke-width:2" }, svg);
+  const marcas = el("g", {}, svg);
+  const linhas = {}, rotulos = {}, fundos = {};
+  nomes.forEach(v => {
+    linhas[v] = el("path", { class: REAIS.includes(v) ? "s-destaque-linha" : "s-destaque-tracejado" }, svg);
+    fundos[v] = el("rect", { class: "s-card" }, svg);
+    rotulos[v] = el("text", { class: "s-texto-destaque" }, svg);
+  });
+  const pulsos = [0, 1, 2].map(() => el("circle", { r: 7, class: "s-destaque" }, svg));
+  // Passo em que cada peso chega a exatamente zero (primeira vez no CSV)
+  const zeros = {};
+  nomes.forEach(v => { const k = d[v].findIndex(c => Math.abs(c) < 5e-6); if (k >= 0) zeros[v] = k; });
+
+  return { p, d, n, nomes, X, Y, x0, x1, y0, y1, ya, cursor, marcas, linhas, rotulos, fundos, pulsos, zeros,
+           legenda: sec.querySelector(".legenda-final") };
+}); }
+
+function desenhar(g, u, t) {
+  const { d, n, nomes, X, Y, x0, x1, y0, y1, ya } = g;
+  const pos = u * (n - 1);
+  const k = Math.floor(pos + 1e-9), f = pos - k;
+  const xc = x0 + (x1 - x0) * u;
+  g.cursor.setAttribute("d", `M${xc},${y0} L${xc},${y1}`);
+  g.cursor.style.opacity = u > 0 ? 0.6 : 0;
+
+  const pontas = [];
+  nomes.forEach(v => {
+    const c = d[v];
+    let s = `M${X(0)},${Y(c[0])}`;
+    for (let i = 1; i <= k; i++) s += ` L${X(i)},${Y(c[i])}`;
+    if (k < n - 1 && f > 0) s += ` L${xc},${Y(c[k] + (c[k + 1] - c[k]) * f)}`;
+    g.linhas[v].setAttribute("d", s);
+    const yv = (k < n - 1) ? c[k] + (c[k + 1] - c[k]) * f : c[n - 1];
+    pontas.push({ v, y: Y(yv), valor: c[Math.min(k, n - 1)] });
+  });
+  // Rótulos na ponta, afastados para não sobrepor (mín. 24 px entre eles)
+  pontas.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < pontas.length; i++) pontas[i].y = Math.max(pontas[i].y, pontas[i - 1].y + 24);
+  const excesso = pontas[pontas.length - 1].y - (y1 + 6);
+  if (excesso > 0) pontas.forEach(q => q.y -= excesso);
+  for (let i = pontas.length - 2; i >= 0; i--) pontas[i].y = Math.min(pontas[i].y, pontas[i + 1].y - 24);
+  pontas.forEach(q => {
+    const r = g.rotulos[q.v];
+    r.setAttribute("x", xc + 12);
+    r.setAttribute("y", q.y + 7);
+    r.textContent = `${q.v} = ${fmt(q.valor)}`;
+  });
+  // Fundo com a cor do card atrás dos rótulos (a linha do zero não risca o texto).
+  // Depois de todos os rótulos, para o fundo de um não cobrir o texto vizinho.
+  pontas.forEach(q => {
+    const b = g.rotulos[q.v].getBBox(), f = g.fundos[q.v];
+    f.setAttribute("x", b.x - 4); f.setAttribute("y", b.y);
+    f.setAttribute("width", b.width + 16); f.setAttribute("height", b.height);
+  });
+
+  // Pesos que chegaram a zero (só no painel que marca zeros)
+  g.marcas.innerHTML = "";
+  if (g.p.marcar_zeros) {
+    Object.entries(g.zeros).forEach(([v, i]) => {
+      if (i <= k) el("circle", { cx: X(i), cy: Y(0), r: 8, class: "s-destaque" }, g.marcas);
+    });
+  }
+
+  // Fluxo na seta do eixo λ
+  g.pulsos.forEach((c, j) => {
+    const fr = ((t / 2) + j / 3) % 1;
+    c.setAttribute("cx", x0 + (x1 - 22 - x0) * fr);
+    c.setAttribute("cy", ya);
+    c.style.opacity = Math.min(1, fr * 6, (1 - fr) * 6);
+  });
+
+  g.legenda.style.opacity = suave((t - T.legendas) / (T.legendasFim - T.legendas));
+}
+
+window.renderFrame = function (t) {
+  document.getElementById("cena").style.opacity = suave(t / 0.6);
+  const u = suave((t - T.entrada) / (T.fimVarredura - T.entrada));
+  graficos.forEach(g => desenhar(g, u, t));
+};
+// Mede os painéis só depois das fontes carregarem (o layout muda com elas).
+document.fonts.ready.then(() => { iniciar(); window.renderFrame(T.dur); window.__pronto = true; });
+</script>
+</body>
+</html>

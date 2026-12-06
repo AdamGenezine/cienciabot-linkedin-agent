@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Animação · confundidor</title>
+<style>
+{{ tema_css|safe }}
+</style>
+</head>
+<!-- Confundidor em ação: a nuvem X x Y inteira parece ligação forte; separando os dias
+     em faixas de Z, cada faixa fica quase sem inclinação. Dados vêm do CSV do post.
+     renderFrame(t) desenha o instante t (segundos); o render.py captura quadro a quadro.
+     Cores: lidas das variáveis de tema.css (nada fixo aqui). -->
+<body data-pilar="{{ pilar }}">
+<main class="canvas" id="cena">
+  <div class="topo" style="display:flex;justify-content:space-between;align-items:center">
+    <span class="tag">{{ tag }}</span><span class="selo">{{ selo }}</span>
+  </div>
+  <h1 class="titulo titulo-anim">{{ titulo|safe }}</h1>
+  <svg id="diagrama" class="diagrama" viewBox="0 0 936 220" style="width:100%;height:220px;flex:none"></svg>
+
+  <section class="painel" id="painel" style="position:relative">
+    <div class="card-cab" style="min-height:30px">
+      <h3 class="rotulo" id="cab-painel">{{ rotulo_painel }}</h3>
+      <svg id="leg-temp" style="width:330px;height:30px"></svg>
+    </div>
+    <div id="area" style="flex:1;position:relative">
+      <canvas id="pontos" style="position:absolute;inset:0"></canvas>
+      <svg id="sobre" style="position:absolute;inset:0;width:100%;height:100%"></svg>
+    </div>
+  </section>
+
+  <div id="legendas" style="position:relative;height:128px;flex:none">
+    {% for c in legendas %}
+    <p class="legenda-final" style="position:absolute;inset:0 0 auto 0">{{ c.texto|safe }}{% if c.get('nota') %}<small>{{ c.nota }}</small>{% endif %}</p>
+    {% endfor %}
+  </div>
+  <footer class="rodape"><span>{{ nome }}</span><span>{{ handle }}</span></footer>
+</main>
+<script>
+{% include "_diagramas.js" %}
+const D = {{ dados|tojson }};
+const FAIXAS = {{ faixas|tojson }};          // [{id: "14-17", rotulo: "14–17 °C"}, ...]
+const LEG = {{ legendas|tojson }};           // [{ini, fim, texto}]
+const TXT = { rTotal: {{ r_total|tojson }}, rFaixa: {{ r_faixa|tojson }}, rFaixasFinal: {{ r_faixas_final|tojson }},
+              eixoX: {{ eixo_x|tojson }}, eixoY: {{ eixo_y|tojson }},
+              frio: {{ frio|tojson }}, quente: {{ quente|tojson }} };
+const DIAG = {{ diagrama|safe }};
+const DUR = {{ duracao }};
+// Linha do tempo (s). Fixar Z = acender uma faixa de temperatura por vez (opção B do roteiro),
+// sempre na MESMA escala do gráfico geral, para a inclinação de cada faixa ser comparável.
+const T = { pontos: [0.2, 1.2], tendencia: [1.0, 1.8], rTotal: [1.6, 2.0],
+            z: [2.0, 2.4], setas: [2.2, 3.2], cor: [2.4, 3.8], legTemp: [2.6, 3.2], pulsos: 3.2,
+            some: [4.0, 4.4], esmaece: [4.2, 4.5], faixa0: 4.4, passo: 0.45, reacende: [7.55, 7.95],
+            tracejadoSome: [7.8, 8.4] };
+
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const suave = u => 0.5 - 0.5 * Math.cos(Math.PI * clamp(u, 0, 1));
+const fase = (t, [a, b]) => suave((t - a) / (b - a));
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+function rgb(hex) { const h = hex.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+const quantil = (arr, q) => { const a = [...arr].sort((x, y) => x - y); return a[Math.round(q * (a.length - 1))]; };
+
+function corr(a, b) {
+  const n = a.length, ma = a.reduce((s, v) => s + v, 0) / n, mb = b.reduce((s, v) => s + v, 0) / n;
+  let sab = 0, saa = 0, sbb = 0;
+  for (let i = 0; i < n; i++) { const da = a[i] - ma, db = b[i] - mb; sab += da * db; saa += da * da; sbb += db * db; }
+  return { r: sab / Math.sqrt(saa * sbb), incl: sab / saa, ma, mb };
+}
+
+let S = null;
+function iniciar() {
+  const N = D.sorvete.length;
+  const area = document.getElementById("area").getBoundingClientRect();
+  const W = Math.round(area.width), H = Math.round(area.height);
+  const cv = document.getElementById("pontos"); cv.width = W; cv.height = H;
+  const sobre = document.getElementById("sobre"); sobre.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const ctx = cv.getContext("2d");
+
+  const xs = D.sorvete, ys = D.afogamentos, ts = D.temperatura;
+  const xmin = Math.min(...xs), xmax = Math.max(...xs), ymin = Math.min(...ys), ymax = Math.max(...ys);
+  const L = 40, R = 8, TOP = 44, B = 44;
+  const px = x => L + (W - L - R) * (x - xmin) / (xmax - xmin);
+  const py = y => TOP + (H - TOP - B) * (ymax - y) / (ymax - ymin);
+  const tmin = Math.min(...ts), tmax = Math.max(...ts);
+  const alfaTemp = t => 0.16 + 0.8 * (t - tmin) / (tmax - tmin);   // claro = frio, escuro = quente
+
+  // Faixas: índices, reta de mínimos quadrados (desenhada entre os quantis 5% e 95% de x)
+  const faixas = FAIXAS.map((f, j) => {
+    const idx = []; for (let i = 0; i < N; i++) if (D.faixa[i] === f.id) idx.push(i);
+    const fx = idx.map(i => xs[i]), fy = idx.map(i => ys[i]);
+    return { ...f, j, idx, lo: quantil(fx, 0.05), hi: quantil(fx, 0.95), est: corr(fx, fy) };
+  });
+  const faixaDe = new Int16Array(N);
+  faixas.forEach(f => f.idx.forEach(i => { faixaDe[i] = f.j; }));
+
+  // Cenário parado: eixos e rótulos
+  svgEl("path", { class: "s-eixo", d: `M${L},${TOP - 30} L${L},${H - B} L${W - R},${H - B}` }, sobre);
+  svgEl("text", { class: "s-texto-suave", x: (L + W - R) / 2, y: H - 10, "text-anchor": "middle" }, sobre).textContent = TXT.eixoX;
+  svgEl("text", { class: "s-texto-suave", x: 0, y: 0, "text-anchor": "middle",
+    transform: `translate(${L - 14},${(TOP + H - B) / 2}) rotate(-90)` }, sobre).textContent = TXT.eixoY;
+
+  // Tendência geral (mínimos quadrados em todos os dias)
+  const tot = corr(xs, ys);
+  const yAt = x => tot.mb + tot.incl * (x - tot.ma);
+  const tend = svgEl("path", { class: "s-destaque-linha", d: `M${px(xmin)},${py(yAt(xmin))} L${px(xmax)},${py(yAt(xmax))}`, pathLength: 100, "stroke-dasharray": 100 }, sobre);
+  const rTot = svgEl("text", { class: "s-texto-destaque s-halo", x: W - R - 12, y: TOP - 6, "text-anchor": "end" }, sobre);
+  rTot.style.fontSize = "var(--t-texto)"; rTot.textContent = TXT.rTotal;
+
+  // Uma reta por faixa (mesma escala do gráfico geral)
+  const retas = faixas.map(f => {
+    const y = x => f.est.mb + f.est.incl * (x - f.est.ma);
+    return svgEl("path", { class: "s-destaque-linha", d: `M${px(f.lo)},${py(y(f.lo))} L${px(f.hi)},${py(y(f.hi))}`, pathLength: 100, "stroke-dasharray": 100 }, sobre);
+  });
+  // Rótulo da faixa acesa (ex.: "14–17 °C · r ≈ 0"), no canto de cima à esquerda
+  const rFx = svgEl("text", { class: "s-texto-destaque s-halo", x: L + 16, y: TOP - 6 }, sobre);
+  rFx.style.fontSize = "var(--t-texto)";
+
+  // Legenda de temperatura (tons do mesmo verde)
+  const lt = document.getElementById("leg-temp");
+  svgEl("text", { class: "s-texto-suave", x: 0, y: 21 }, lt).textContent = TXT.frio;
+  FAIXAS.forEach((f, j) => {
+    const r = svgEl("rect", { class: "s-destaque", x: 74 + j * 26, y: 5, width: 22, height: 20, rx: 3 }, lt);
+    r.style.opacity = alfaTemp(tmin + (tmax - tmin) * (j + 0.5) / FAIXAS.length);
+  });
+  svgEl("text", { class: "s-texto-suave", x: 74 + FAIXAS.length * 26 + 6, y: 21 }, lt).textContent = TXT.quente;
+
+  // Diagrama de setas
+  const dg = desenharDiagrama(document.getElementById("diagrama"), DIAG);
+  const ligZ = dg.ligs.filter(l => l.spec.de === "Z");
+  const ligXY = dg.ligs.find(l => l.spec.tipo === "correlacao");
+  ligZ.forEach(l => { l.caminho.setAttribute("pathLength", 100); l.caminho.setAttribute("stroke-dasharray", 100); });
+  const pulsos = ligZ.map(l => [0, 1, 2].map(() => svgEl("circle", { r: 6, class: "s-destaque" }, document.getElementById("diagrama"))));
+
+  window.__stats = { rTotal: tot.r, rFaixas: faixas.map(f => [f.id, f.idx.length, f.est.r]) };
+  S = { N, ctx, W, H, xs, ys, ts, px, py, alfaTemp, faixaDe, faixas, tend, rTot, retas, rFx, lt, dg, ligZ, ligXY, pulsos,
+        neutro: rgb(css("--tinta-suave")), verde: rgb(css("--destaque")) };
+}
+
+const inicioFaixa = j => T.faixa0 + j * T.passo;
+
+window.renderFrame = function (t) {
+  const s = S;
+  document.getElementById("cena").style.opacity = suave(t / 0.4);
+
+  // Peso de destaque de cada faixa (1 = acesa) e quanto o resto esmaece
+  const nF = s.faixas.length;
+  const peso = s.faixas.map(f => { const a = inicioFaixa(f.j);
+    return fase(t, [a - 0.1, a + 0.1]) * (1 - fase(t, [a + T.passo - 0.1, a + T.passo + 0.1])); });
+  const esm = fase(t, T.esmaece) * (1 - fase(t, T.reacende));
+
+  // Pontos
+  const kCor = fase(t, T.cor);
+  const c = mix(s.neutro, s.verde, kCor);
+  s.ctx.clearRect(0, 0, s.W, s.H);
+  for (let i = 0; i < s.N; i++) {
+    const ap = suave((t - T.pontos[0] - (T.pontos[1] - T.pontos[0] - 0.3) * i / s.N) / 0.3);
+    if (ap <= 0) continue;
+    const base = 0.45 + (s.alfaTemp(s.ts[i]) - 0.45) * kCor;
+    const w = peso[s.faixaDe[i]];   // faixa acesa ganha opacidade alta; as outras esmaecem
+    const a = ap * (base + (0.9 - base) * esm * w) * (1 - esm * (1 - w) * 0.85);
+    s.ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    s.ctx.beginPath(); s.ctx.arc(s.px(s.xs[i]), s.py(s.ys[i]), 3.4, 0, 2 * Math.PI); s.ctx.fill();
+  }
+
+  // Tendência geral e r total: aparecem e somem quando começa a separação por faixa
+  const some = 1 - fase(t, T.some);
+  s.tend.setAttribute("stroke-dashoffset", 100 * (1 - fase(t, T.tendencia)));
+  s.tend.style.opacity = some;
+  s.rTot.style.opacity = fase(t, T.rTotal) * some;
+  s.lt.style.opacity = fase(t, T.legTemp);
+
+  // Retas por faixa: cada uma é desenhada quando a faixa acende e fica
+  s.retas.forEach((r, j) => {
+    const a = inicioFaixa(j), u = fase(t, [a, a + 0.3]);
+    r.setAttribute("stroke-dashoffset", 100 * (1 - u));
+    r.style.opacity = u > 0 ? 1 : 0;
+  });
+  const fimFaixas = inicioFaixa(nF);
+  const j = Math.floor((t - T.faixa0) / T.passo);
+  if (t < T.faixa0) { s.rFx.textContent = ""; }
+  else if (t < fimFaixas) { s.rFx.textContent = `${s.faixas[j].rotulo} · ${TXT.rFaixa}`; }
+  else { s.rFx.textContent = TXT.rFaixasFinal; }
+  s.rFx.style.opacity = fase(t, [T.faixa0, T.faixa0 + 0.15]);
+
+  // Diagrama: Z entra, setas Z → X e Z → Y são desenhadas e passam a ter fluxo
+  const kz = fase(t, T.z);
+  s.dg.nos.Z.style.opacity = kz;
+  s.ligZ.forEach((l, k) => {
+    l.caminho.setAttribute("stroke-dashoffset", 100 * (1 - fase(t, T.setas)));
+    l.caminho.style.opacity = kz;
+    if (l.cabeca) l.cabeca.style.opacity = fase(t, [T.setas[1] - 0.15, T.setas[1]]);
+    s.pulsos[k].forEach((p, m) => {
+      if (t < T.pulsos) { p.style.opacity = 0; return; }
+      const fr = (((t - T.pulsos) / 1.2) + m / 3) % 1;
+      p.setAttribute("cx", l.x1 + (l.x2 - l.x1) * fr);
+      p.setAttribute("cy", l.y1 + (l.y2 - l.y1) * fr);
+      p.style.opacity = Math.min(1, fr * 6, (1 - fr) * 6) * fase(t, [T.pulsos, T.pulsos + 0.3]);
+    });
+  });
+  s.ligXY.grupo.style.opacity = 1 - fase(t, T.tracejadoSome);
+
+  // Legendas (uma por vez, com transição)
+  document.querySelectorAll("#legendas .legenda-final").forEach((p, i) => {
+    const c = LEG[i];
+    p.style.opacity = Math.min(fase(t, [c.ini, c.ini + 0.4]), c.fim >= DUR ? 1 : 1 - fase(t, [c.fim - 0.3, c.fim]));
+  });
+};
+document.fonts.ready.then(() => { iniciar(); window.renderFrame(DUR); window.__pronto = true; });
+</script>
+</body>
+</html>

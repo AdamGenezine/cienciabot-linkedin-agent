@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{ titulo_texto }}</title>
+<style>
+{{ tema_css|safe }}
+</style>
+</head>
+<!-- Grid 2x2 de perguntas com diagrama causal em cada card.
+     O último card pode ser marcado como resposta (destaque discreto no mesmo verde). -->
+<body data-pilar="{{ pilar }}">
+<main class="canvas denso">
+  <span class="tag">{{ tag }}</span>
+  <h1 class="titulo{% if titulo_longo is defined and titulo_longo %} longo{% endif %}">{{ titulo|safe }}</h1>
+  <p class="subtitulo">{{ subtitulo|safe }}</p>
+
+  <section class="grid">
+    {% for c in cards %}
+    <article class="card{% if c.get('resposta') %} resposta{% endif %}">
+      <div class="card-cab"><h3 class="rotulo"><span class="num">{{ c.num }}</span>{{ c.rotulo }}</h3></div>
+      <p class="pergunta">{{ c.pergunta|safe }}</p>
+      <svg class="diagrama" viewBox="{{ c.viewbox }}" data-diag="{{ c.diagrama if c.diagrama is string else c.diagrama|tojson|forceescape }}"></svg>
+      <p class="texto">{{ c.texto|safe }}</p>
+      {% if c.get('nota') %}<p class="ilustrativo">{{ c.nota|safe }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  <footer class="rodape"><span>{{ nome }}</span><span>{{ handle }}</span></footer>
+</main>
+<script>
+{% include "_diagramas.js" %}
+document.fonts.ready.then(() => { desenharTodos(); window.__pronto = true; });
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Exemplo · grid de cards</title>
+<link rel="stylesheet" href="tema.css">
+</head>
+<!-- Troque data-pilar para "ia" e veja o azul-petróleo -->
+<body data-pilar="ml">
+<main class="canvas">
+  <span class="tag">Machine Learning</span>
+  <h1 class="titulo">4 ideias que todo <em>modelo</em> usa</h1>
+  <p class="subtitulo">O que acontece por baixo do capô</p>
+
+  <section class="grid">
+    <article class="card">
+      <svg viewBox="0 0 400 130">
+        <path id="curva" class="s-trilho" d="M30,15 Q200,215 370,15"/>
+        <circle r="13" class="s-destaque">
+          <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;0.5;0.5" keyTimes="0;0.75;1" calcMode="spline" keySplines="0.3 0 0.4 1;0 0 1 1"><mpath href="#curva"/></animateMotion>
+        </circle>
+      </svg>
+      <h3><span class="num">01</span>Gradiente</h3>
+      <p>Ajusta o modelo descendo a curva do erro, passo a passo.</p>
+    </article>
+
+    <article class="card">
+      <svg viewBox="0 0 400 130">
+        <g class="s-ponto">
+          <circle cx="80" cy="30" r="9"/><circle cx="115" cy="55" r="9"/><circle cx="65" cy="72" r="9"/><circle cx="105" cy="90" r="9"/>
+          <circle cx="290" cy="45" r="9"/><circle cx="325" cy="70" r="9"/><circle cx="280" cy="95" r="9"/><circle cx="335" cy="105" r="9"/>
+        </g>
+        <path class="s-destaque-linha" d="M-12,-12 L12,12 M-12,12 L12,-12">
+          <animateTransform attributeName="transform" type="translate" values="200,25;92,62;92,62" keyTimes="0;0.75;1" dur="4s" repeatCount="indefinite"/>
+        </path>
+        <path class="s-destaque-linha" d="M-12,-12 L12,12 M-12,12 L12,-12">
+          <animateTransform attributeName="transform" type="translate" values="200,110;307,79;307,79" keyTimes="0;0.75;1" dur="4s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+      <h3><span class="num">02</span>K-Means</h3>
+      <p>Move K centros até cada um achar o seu grupo.</p>
+    </article>
+
+    <article class="card">
+      <svg viewBox="0 0 400 130">
+        <rect x="20" y="35" width="90" height="60" rx="10" class="s-tinta"/>
+        <rect x="290" y="35" width="90" height="60" rx="10" class="s-tinta"/>
+        <path id="fluxo" class="s-trilho" d="M110,65 L290,65"/>
+        <circle r="10" class="s-destaque"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#fluxo"/></animateMotion></circle>
+        <circle r="10" class="s-destaque"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite"><mpath href="#fluxo"/></animateMotion></circle>
+      </svg>
+      <h3><span class="num">03</span>Pipeline</h3>
+      <p>O dado passa por etapas fixas até chegar ao modelo.</p>
+    </article>
+
+    <article class="card">
+      <svg viewBox="0 0 400 130">
+        <g class="s-ponto">
+          <circle cx="40" cy="105" r="9"/><circle cx="110" cy="80" r="9"/><circle cx="180" cy="74" r="9"/><circle cx="250" cy="52" r="9"/><circle cx="340" cy="30" r="9"/>
+        </g>
+        <path class="s-destaque-linha" pathLength="100" stroke-dasharray="100" d="M25,112 C70,20 90,120 120,72 S175,10 200,80 S270,0 355,25">
+          <animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;0.75;1" dur="4s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+      <h3><span class="num">04</span>Overfitting</h3>
+      <p>O modelo decora o treino e erra feio com dado novo.</p>
+    </article>
+  </section>
+
+  <p class="insight">Todo modelo aprende ajustando números para errar menos. O resto é detalhe de como.</p>
+
+  <footer class="rodape"><span>{{NOME}}</span><span>{{HANDLE}}</span></footer>
+</main>
+</body>
+</html>
