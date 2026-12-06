@@ -29,7 +29,7 @@ Exemplos prontos em [`posts/`](posts/):
 
 ```
 pauteiro ──► backlog.md ──► revisão humana (aprova a pauta)
-(tendências)  ([sugestão])                │
+(conceitos)   ([sugestão])                │
                                           ▼
                            post-writer (pesquisa e texto)
                            → fontes.md + post.md + roteiro.md + meta.yaml (draft)
@@ -46,7 +46,7 @@ Cada parte tem um papel separado:
 
 - **[`CLAUDE.md`](CLAUDE.md)**: as regras do projeto. Público, tom de voz, frases proibidas ("cara de IA"), pilares de conteúdo, rigor factual, fluxo de status.
 - **[`MEMORY.md`](MEMORY.md)**: memória de longo prazo. Preferências e decisões do autor, registradas pelo agente quando aparecem na conversa (ex.: "não quer fundo escuro", "marcador de lista: 1️⃣ 2️⃣ 3️⃣").
-- **[`.claude/agents/pauteiro.md`](.claude/agents/pauteiro.md)**: subagente de pautas. Pesquisa o que está em alta em estatística, ML, IA e ferramentas (lançamentos oficiais, papers, comunidade, posts públicos) e sugere 5 pautas por rodada no backlog, com fonte e data do fato, em rodízio entre os pilares. Roda sob demanda ou toda semana na nuvem.
+- **[`.claude/agents/pauteiro.md`](.claude/agents/pauteiro.md)**: subagente de pautas. Sugere 5 pautas por rodada de **compartilhamento de conhecimento**: conceitos de estatística, ML e IA que geram insight (paradoxos, erros comuns, "por que isso funciona"), não notícias. Procura onde as pessoas se confundem, confirma a explicação em boas fontes e usa acontecimentos atuais só como gancho, em rodízio entre os pilares. Roda sob demanda ou toda semana na nuvem.
 - **[`.claude/agents/post-writer.md`](.claude/agents/post-writer.md)**: subagente de texto. Propõe ângulos, pesquisa fontes primárias, escreve e roda um checklist (limite de caracteres contado por script, fatos com fonte, nenhuma frase proibida).
 - **[`.claude/agents/visual-designer.md`](.claude/agents/visual-designer.md)**: subagente visual. Gera os visuais a partir do roteiro e confere tamanho, legibilidade e rodapé abrindo as imagens.
 - **[`.claude/skills/design-cienciabot/`](.claude/skills/design-cienciabot/SKILL.md)**: a identidade visual em forma de skill. Estilo editorial, fundo de papel, uma única cor de destaque por pilar.
