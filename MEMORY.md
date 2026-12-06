@@ -14,6 +14,8 @@ Preferências, opiniões e decisões do usuário que os agentes devem lembrar se
 - 2026-12-06 · Marcador de itens numerados no texto: **emoji de número (1️⃣ 2️⃣ 3️⃣)**, aprovado. Testou e rejeitou 👉 (estranho) e a seta `→ 1.` (não ficou legal no LinkedIn).
 - 2026-12-06 · Linguagem natural e palatável: quem não é da área precisa entender. Prefere isso a um texto muito técnico.
 
+- 2026-12-06 · **Perfil de compartilhamento de conhecimento, não de notícia.** Não quer virar um perfil que replica reportagem ("empresa X lançou Y"). Quer conceitos de estatística, ML e IA explicados de forma estruturada que gerem insight e façam pensar; o modelo é o post de correlação × causalidade. Notícia só como gancho de um conceito (gostou da pauta Enem/TRI; recusou MoE do Ergo, benchmark do Ergo, DuckDB no Athena e CellGemma).
+
 ## Preferências visuais
 
 - 2026-12-06 · **Não quer fundo escuro.** Gostou das versões escuras no início, mas concluiu que não combinam com o LinkedIn.
