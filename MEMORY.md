@@ -42,7 +42,7 @@ Preferências, opiniões e decisões do usuário que os agentes devem lembrar se
 - 2026-12-06 · Criado o agente **pauteiro** porque o usuário costuma ficar sem ideias. Decisões: 5 pautas por rodada, rodízio **equilibrado** entre os 4 pilares, roda **sob demanda e toda semana** na nuvem. Quer começar a postar mais sobre IA, mas sem desequilibrar o rodízio.
 
 - 2026-12-06 · Projeto versionado no GitHub, repositório **público** `cienciabot-linkedin-agent` (vitrine de portfólio de agentes de IA). Imagens de referência de terceiros ficam em `referencias/`, fora do Git.
-- 2026-12-06 · Commits **em partes** (um assunto por commit), nunca tudo de uma vez. **Sem coautor do Claude Code** (sem linha `Co-Authored-By`).
+- 2026-12-06 · Commits separados, mas **sem exagero**: em geral **um commit por entrega** (o pedido dele), e no máximo 2 ou 3 quando misturar coisas bem diferentes (ex.: código e conteúdo de post). Não separar docs, memória e backlog em commits próprios. Nunca tudo de vários pedidos num commit só. **Sem coautor do Claude Code** (sem linha `Co-Authored-By`).
 - 2026-12-06 · **Desistiu da LinkedIn API** (erro ao criar a Página exigida pelo app de desenvolvedor). Publicação fica pelo navegador, com o agendador nativo do LinkedIn e confirmação dele.
 - 2026-12-06 · Quer **pedir posts pelo celular**: escolheu o Claude Code na nuvem (claude.ai/code) em vez de Remote Control. Próximo passo possível: geração agendada de rascunhos.
 

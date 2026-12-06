@@ -49,3 +49,45 @@ Pautas aprovadas pelo usuário e sugestões do agente. Sugestões do agente leva
   - Ideia central: ordenando os genes mais ativos de uma célula, ela vira uma sequência de tokens, e a mesma máquina que prevê a próxima palavra aprende a prever como a célula muda depois de um tratamento; o teste em laboratório ainda é preliminar (preprint, linhagens celulares).
   - Formato: animação de uma célula virando "frase" de genes (tokens), passando pelo modelo e saindo como lista de genes que sobem e descem
   - Fontes: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/ ; https://deepmind.google/models/gemma/cellgemma/
+
+## Sugestões do pauteiro · 2026-12-06 (2ª rodada)
+
+- [sugestão] "Elogiar piora, bronca melhora? A ilusão da regressão à média" · pilar Estatística
+  - Insight: depois de um resultado extremo, o próximo tende a ficar mais perto da média por puro acaso, e isso costuma ser confundido com o efeito de alguma intervenção.
+  - Gancho: Instrutores de voo notaram que, depois de um elogio, o cadete piorava, e depois de uma bronca, melhorava. A conclusão deles estava errada, e o motivo é estatístico.
+  - Exemplo concreto: a história que Kahneman conta em "Rápido e Devagar" sobre os instrutores da Força Aérea de Israel; segundo exemplo, em saúde, a pessoa selecionada por pressão muito alta que "melhora" na segunda medição sem tratamento nenhum.
+  - Formato: animação de pares (tentativa 1, tentativa 2) com habilidade fixa mais sorte; destacando os extremos da 1ª tentativa, a nuvem da 2ª volta para o centro
+  - Gancho atual (opcional): nenhum
+  - Fontes: https://academic.oup.com/ije/article/34/1/215/638499 (Barnett, van der Pols e Dobson, 2005) ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4848736 (Linder, 2016, relata o caso dos instrutores e cita Kahneman, 2011)
+
+- [sugestão] "76% de acerto prevendo cara ou coroa: como o vazamento de dados engana a validação" · pilar Machine Learning
+  - Insight: se qualquer passo do pré-processamento (seleção de variáveis, normalização) olha os dados de teste, a nota da validação fica inflada e o modelo decepciona em produção.
+  - Gancho: Um modelo treinado com rótulos sorteados ao acaso tirou 76% de acerto no teste. Ninguém trapaceou de propósito; a ordem dos passos é que estava errada.
+  - Exemplo concreto: o exemplo da documentação do scikit-learn com 200 amostras, 10.000 variáveis aleatórias e alvo aleatório: selecionar as 25 "melhores" variáveis antes de separar treino e teste dá 0,76 de acurácia; selecionar só no treino (ou usar Pipeline) dá 0,5, o esperado para chute.
+  - Formato: animação de fluxo com dois caminhos lado a lado (separar → selecionar × selecionar → separar), com a seta "vazando" do teste para o treino num deles; card final com a regra "fit só no treino"
+  - Gancho atual (opcional): nenhum
+  - Fontes: https://scikit-learn.org/stable/common_pitfalls.html
+
+- [sugestão] "Por que a IA inventa resposta em vez de dizer 'não sei'" · pilar IA/LLMs/Agentes
+  - Insight: parte da alucinação vem de como os modelos são treinados e avaliados: numa prova que só conta acertos, chutar sempre rende mais que deixar em branco.
+  - Gancho: Numa prova de múltipla escolha sem desconto por erro, quem chuta tudo tira mais nota do que quem admite não saber. Os modelos de linguagem aprenderam essa mesma lição.
+  - Exemplo concreto: na tabela do artigo da OpenAI sobre o tema, no teste SimpleQA, um modelo que se abstém em 52% das perguntas erra 26%, enquanto outro que quase nunca se abstém (1%) tem acerto parecido (24% contra 22%) e erra 75%.
+  - Formato: infográfico com a tabela "acerto × erro × 'não sei'" e animação de um placar de prova em que o "chutador" ultrapassa o "honesto" quando o erro não custa nada, e perde quando o erro passa a descontar
+  - Gancho atual (opcional): nenhum
+  - Fontes: https://arxiv.org/abs/2509.04664 (Kalai, Nachum, Vempala e Zhang, 2025) ; https://openai.com/index/why-language-models-hallucinate/
+
+- [sugestão] "Rei − homem + mulher ≈ rainha: o que um embedding guarda" · pilar IA/LLMs/Agentes
+  - Insight: um embedding transforma cada palavra num ponto de um espaço em que distâncias e direções carregam significado, aprendido só de quais palavras aparecem perto de quais.
+  - Gancho: Pegue o vetor de "rei", tire "homem", some "mulher". O ponto mais próximo é "rainha". Ninguém ensinou o que é realeza ao modelo.
+  - Exemplo concreto: o resultado de Mikolov, Yih e Zweig (2013), em que "King − Man + Woman" dá um vetor muito próximo de "Queen"; na produção, incluir o cuidado de que essas analogias são mais frágeis do que parecem e que a palavra de partida costuma ser excluída da busca (conferir em Nissim et al. antes de afirmar).
+  - Formato: animação num plano 2D com as palavras como pontos e a seta "homem → mulher" sendo transportada de "rei" até cair perto de "rainha"
+  - Gancho atual (opcional): nenhum
+  - Fontes: https://aclanthology.org/N13-1090.pdf (Mikolov, Yih e Zweig, 2013) ; https://arxiv.org/abs/1301.3781 (Mikolov et al., 2013) ; https://arxiv.org/abs/1905.09866 (Nissim, van Noord e van der Goot, 2019)
+
+- [sugestão] "Por que 0.1 + 0.1 + 0.1 não dá 0.3 no Python" · pilar Ferramentas & carreira
+  - Insight: o computador guarda números em base 2, onde 0,1 é uma dízima infinita, então quase todo decimal é uma aproximação; por isso não se compara float com `==`.
+  - Gancho: Abra o Python e digite 0.1 + 0.1 + 0.1 == 0.3. A resposta é False, e o Python não está com defeito.
+  - Exemplo concreto: a documentação oficial do Python mostra que 0,1 em binário é 0.000110011001100110011... (repetindo para sempre) e que o valor guardado é 3602879701896397 / 2**55, muito perto de 0,1 mas não igual; a saída prática é `math.isclose` (ou `decimal` para dinheiro).
+  - Formato: animação da divisão de 1/10 em base 2 gerando a dízima que é cortada em 53 bits, mais um card "o que fazer": `math.isclose`, `decimal`, arredondar só na exibição
+  - Gancho atual (opcional): nenhum
+  - Fontes: https://docs.python.org/3/tutorial/floatingpoint.html
