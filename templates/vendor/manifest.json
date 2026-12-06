@@ -1,0 +1,158 @@
+{
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css": {
+    "arquivo": "0964aa45bcbe6174.css",
+    "tipo": "text/css"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_AMS-Regular.woff2": {
+    "arquivo": "2b781cac990dce98.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Bold.woff2": {
+    "arquivo": "5ab4384da0f8516a.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Regular.woff2": {
+    "arquivo": "d73b3d247f873f88.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Bold.woff2": {
+    "arquivo": "97c09100f16a845e.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Regular.woff2": {
+    "arquivo": "10674662904f2c31.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Bold.woff2": {
+    "arquivo": "9fda3ccd3b787aee.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-BoldItalic.woff2": {
+    "arquivo": "085620faa2df8821.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Italic.woff2": {
+    "arquivo": "c09962f9671ba2b5.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.woff2": {
+    "arquivo": "f884fdf04a108e65.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-BoldItalic.woff2": {
+    "arquivo": "c05cc3fdd68838ec.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.woff2": {
+    "arquivo": "fb05e5b2aaa5eca6.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Bold.woff2": {
+    "arquivo": "c0568ed5eb09cab5.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Italic.woff2": {
+    "arquivo": "a0517b0ab2f33fde.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Regular.woff2": {
+    "arquivo": "491fec0bb96232d8.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Script-Regular.woff2": {
+    "arquivo": "b4879cfb8155b161.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size1-Regular.woff2": {
+    "arquivo": "61027119e4c7099b.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size2-Regular.woff2": {
+    "arquivo": "b236e095786475ab.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size3-Regular.woff2": {
+    "arquivo": "71ab8feb2c9f1159.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size4-Regular.woff2": {
+    "arquivo": "5d86ad1735660176.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Typewriter-Regular.woff2": {
+    "arquivo": "19dc4f236551ad37.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js": {
+    "arquivo": "2dff566ac902d341.js",
+    "tipo": "application/javascript"
+  },
+  "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap": {
+    "arquivo": "07db9a820ae8a869.css",
+    "tipo": "text/css"
+  },
+  "https://fonts.gstatic.com/s/fraunces/v38/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCBTeO-U.woff2": {
+    "arquivo": "27169327aad19934.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/fraunces/v38/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCFTeO-U.woff2": {
+    "arquivo": "843e59e496e58053.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/fraunces/v38/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2": {
+    "arquivo": "8f90dc37210c3d63.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgtIU.woff2": {
+    "arquivo": "14013cca48186ca7.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlRFgtIU.woff2": {
+    "arquivo": "f5f5cc2d502defe2.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwupkp-8tFQ.woff2": {
+    "arquivo": "72cc2c2d5c366679.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl9FgtIU.woff2": {
+    "arquivo": "02cdddcee495ffa7.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl5FgtIU.woff2": {
+    "arquivo": "876101ac618b0f9e.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2": {
+    "arquivo": "e5509a1e1e935493.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2": {
+    "arquivo": "a375c31d43e653ec.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2": {
+    "arquivo": "13755630d7d202f4.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2": {
+    "arquivo": "da72a9f73897f5fb.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2": {
+    "arquivo": "3b78c6fa6456eaa9.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2": {
+    "arquivo": "f059b71e05ff032c.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2": {
+    "arquivo": "b6db4a06c119f3ab.woff2",
+    "tipo": "font/woff2"
+  },
+  "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2": {
+    "arquivo": "6ab57b19c69b5042.woff2",
+    "tipo": "font/woff2"
+  }
+}
